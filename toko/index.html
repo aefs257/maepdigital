@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toko</title>
+<meta name="description" content="">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta name="theme-color" content="#f3f1f6">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f3f1f6;--ink:#17161f;--mute:#62606f;--card:rgba(255,255,255,.66);--card-b:rgba(255,255,255,.85);--line:rgba(20,18,40,.09);
+  --a0:#454b66;--a1:#1b1e2c;--a2:#11131d;--acc:linear-gradient(180deg,var(--a0) 0%,var(--a1) 55%,var(--a2) 100%);--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a0);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
+.bg .a{width:520px;height:520px;background:var(--a0);opacity:.28;left:-160px;top:-160px}
+.bg .b{width:520px;height:520px;background:#f9a8d4;right:-180px;top:200px;opacity:.4}
+.bg .c{width:460px;height:460px;background:#93c5fd;left:35%;bottom:-240px;opacity:.35}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.glass{background:var(--card);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--card-b);border-radius:var(--r);box-shadow:0 18px 44px -24px rgba(30,30,70,.35),inset 0 1px 0 #fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--card-b);background:rgba(255,255,255,.8);box-shadow:0 8px 18px -10px rgba(30,30,70,.4),inset 0 1px 0 #fff;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.acc{background:var(--acc);color:#fff;border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.16),0 10px 22px -10px var(--a2)}
+.btn.wa{background:linear-gradient(180deg,#4ade80,#16a34a 60%,#15803d);color:#fff;border-color:rgba(255,255,255,.2)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+/* header */
+header.top{position:sticky;top:10px;z-index:20;margin-top:10px}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 14px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:17px;margin-right:auto}
+.lg{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:var(--acc);color:#fff;font-weight:800;flex:none}
+.lg.img{background:#fff;padding:3px}
+.lg img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+.bar nav{display:flex;gap:2px}
+.bar nav a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px}
+.bar nav a:hover{background:rgba(255,255,255,.7)}
+.cart-btn{position:relative;border:0;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.cart-btn span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.cart-btn span[hidden]{display:none}
+@media(max-width:700px){.bar nav{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:56px 20px 30px}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;letter-spacing:-.02em;margin:14px 0}
+.hero p{font-size:18px;color:var(--mute);margin:0 0 24px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{position:relative;height:380px}
+.art .t{position:absolute;width:56%;border-radius:26px;overflow:hidden;padding:7px}
+.art .t img{border-radius:20px;aspect-ratio:1;object-fit:cover;width:100%}
+.art .t:nth-child(1){left:2%;top:6%;transform:rotate(-6deg);z-index:2}
+.art .t:nth-child(2){right:0;top:0;transform:rotate(5deg)}
+.art .t:nth-child(3){left:26%;bottom:-2%;transform:rotate(2deg);z-index:3}
+.art .big{position:absolute;inset:8% 10%;display:grid;place-items:center;border-radius:40px}
+.art .big img{max-width:70%;max-height:70%}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:34px}.art{height:300px;max-width:440px;width:100%;margin:0 auto}}
+/* info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px auto 10px}
+.info div{padding:16px 18px;display:flex;gap:12px;align-items:center;font-size:15px}
+.info b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.info .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.9);flex:none;font-size:19px}
+section{padding:46px 0 10px}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.015em;line-height:1.15;margin:0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head p{margin:4px 0 0;color:var(--mute)}
+.search{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;width:min(320px,100%)}
+.search input{border:0;background:transparent;outline:0;width:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--card-b);background:rgba(255,255,255,.6);padding:8px 16px;border-radius:999px;font-weight:500}
+.chips button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.prod{display:flex;flex-direction:column;padding:8px;border-radius:22px}
+.ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .ini{width:100%;height:100%;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;background:var(--acc)}
+.badge{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92)}
+.badge.out{background:#1f2937;color:#fff}
+.badge.low{color:#b45309}
+.pb{padding:10px 6px 4px;display:flex;flex-direction:column;flex:1}
+.pb .cat{font-size:12.5px;color:var(--mute);font-weight:500}
+.pb h3{font-size:16px;margin:2px 0 6px;line-height:1.3}
+.pb .pr{font-weight:800;font-size:17px;margin-top:auto}
+.add{margin-top:10px;width:100%;padding:10px 12px}
+.step{display:flex;align-items:center;justify-content:space-between;margin-top:10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--card-b);padding:4px}
+.step button{border:0;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font-size:20px;line-height:1}
+.step b{font-size:16px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.about{padding:30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.about .lgbig{width:120px;height:120px;border-radius:30px;background:#fff;display:grid;place-items:center;overflow:hidden;padding:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.about .lgbig.txt{background:var(--acc);color:#fff;font-size:48px;font-weight:800}
+.about p{margin:10px 0 0;color:var(--mute);white-space:pre-line}
+@media(max-width:600px){.about{grid-template-columns:1fr}}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.contact a,.contact div{padding:18px 20px;text-decoration:none;display:flex;gap:14px;align-items:center}
+.contact .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.9);font-size:20px;flex:none}
+.contact b{display:block}
+.contact span{color:var(--mute);font-size:14.5px;white-space:pre-line}
+footer{padding:46px 0 120px;text-align:center;color:var(--mute);font-size:14px}
+footer a{color:inherit}
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(20,20,40,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:41;background:rgba(250,250,253,.92);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border-left:1px solid var(--card-b);display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(0,0,0,.4)}
+.drawer[hidden],.scrim[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}
+.x{border:0;background:rgba(0,0,0,.06);width:38px;height:38px;border-radius:50%;font-size:18px}
+.db{flex:1;overflow:auto;padding:14px 20px}
+.ci{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .ph{width:58px;border-radius:12px}
+.ci .ph .ini{font-size:20px}
+.ci b{display:block;font-size:15px;line-height:1.3}
+.ci small{color:var(--mute)}
+.ci .step{margin:0;padding:2px;gap:6px}
+.ci .step button{width:28px;height:28px;font-size:16px}
+.form{display:grid;gap:12px;margin-top:16px}
+.form label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.form input,.form textarea,.form select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-weight:400;color:var(--ink)}
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.05);padding:4px;border-radius:999px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:999px;font-weight:600;font-size:14px}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 2px 8px -3px rgba(0,0,0,.3)}
+.df{padding:16px 20px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin-bottom:12px}
+.tot b{font-size:22px}
+.df .btn{width:100%}
+.minibar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:999px;width:min(520px,calc(100% - 24px))}
+.minibar[hidden]{display:none}
+.minibar div{flex:1;font-size:14px;line-height:1.3}
+.minibar b{display:block;font-size:16px}
+.banner{background:var(--acc);color:#fff;text-align:center;font-size:14px;padding:9px 16px;font-weight:500}
+.banner a{color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#17161f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="banner" id="banner" hidden></div>
+<div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+
+<header class="top wrap">
+  <div class="bar glass">
+    <a class="brand" href="#"><span class="lg" id="lg"></span><span id="nm"></span></a>
+    <nav aria-label="Navigasi"><a href="#produk">Produk</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span id="cartN" hidden>0</span></button>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div>
+      <span class="pill glass" id="openPill" hidden><span class="dot"></span><span id="openTxt"></span></span>
+      <h1 id="tag"></h1>
+      <p id="sub"></p>
+      <div class="cta"><a class="btn acc" href="#produk">Lihat produk</a><a class="btn wa" id="waHero" target="_blank" rel="noopener" hidden>Chat WhatsApp</a></div>
+    </div>
+    <div class="art" id="art" aria-hidden="true"></div>
+  </div>
+
+  <div class="info wrap" id="info"></div>
+
+  <section id="produk"><div class="wrap">
+    <div class="sec-head"><div><h2>Produk kami</h2><p id="pcount"></p></div>
+      <label class="search glass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Cari produk</span><input type="search" id="q" placeholder="Cari produk"></label></div>
+    <div class="chips" id="cats" role="group" aria-label="Kategori"></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section id="tentang"><div class="wrap"><div class="about glass"><div class="lgbig" id="lgBig"></div><div><h2 id="aboutH"></h2><p id="about"></p></div></div></div></section>
+
+  <section id="kontak"><div class="wrap"><h2>Kontak &amp; lokasi</h2><div class="contact" id="contact"></div></div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> <span id="nmF"></span><span id="credit"></span></div></footer>
+
+<div class="minibar glass" id="minibar" hidden><div><span id="mbN"></span><b id="mbT"></b></div><button class="btn acc" id="mbBtn">Lihat keranjang</button></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Keranjang" role="dialog" aria-modal="true">
+  <div class="dh"><h2>Keranjang</h2><button class="x" id="closeCart" aria-label="Tutup keranjang">✕</button></div>
+  <div class="db">
+    <div id="cartList"></div>
+    <form class="form" id="orderForm" onsubmit="return false">
+      <label>Nama kamu<input id="fNama" autocomplete="name" required placeholder="Nama penerima"></label>
+      <div><div style="font-size:13.5px;font-weight:600;color:var(--mute);margin-bottom:5px">Pengambilan</div>
+        <div class="seg" role="group" aria-label="Cara pengambilan"><button type="button" data-m="kirim" aria-pressed="true">Dikirim</button><button type="button" data-m="ambil" aria-pressed="false">Ambil di toko</button></div></div>
+      <label id="addrL">Alamat pengiriman<textarea id="fAlamat" rows="3" autocomplete="street-address" placeholder="Jalan, nomor, kecamatan, kota"></textarea></label>
+      <label>Catatan (opsional)<input id="fCatatan" placeholder="Ukuran, warna, waktu pengiriman, dll."></label>
+    </form>
+  </div>
+  <div class="df"><div class="tot"><span>Total</span><b id="cartT">Rp0</b></div><button class="btn wa" id="sendWa">Pesan lewat WhatsApp</button><p id="noWa" style="color:#b42318;font-size:13px;margin:8px 0 0" hidden>Nomor WhatsApp toko belum diatur.</p></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="toko-data" type="application/json">{"store":"Kaos Kita","tagline":"Kaos nyaman untuk tiap hari","about":"Kaos Kita menjual pakaian basic berkualitas sejak 2020. Bahan adem, jahitan rapi, dan harga bersahabat. Cocok untuk kerja, kuliah, maupun santai.","wa":"082321522630","hours":"Setiap hari 09.00–21.00","shipping":"Kirim ke seluruh Indonesia","address":"Jl. Contoh Raya No. 12, Bandung","maps":"","instagram":"@kaoskita","tiktok":"","payment":"Transfer bank, QRIS, atau COD","showStock":true,"credit":true,"logo":"","accent":["#4f8ff7","#1d4ed8","#1e3a8a"],"products":[{"id":"p1","name":"Kaos Polos Premium","cat":"Atasan","price":79000,"stock":80,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23fde7d9%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22330%22%20rx%3D%22120%22%20ry%3D%2214%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M150%2092%20L98%20112%20L60%20170%20L104%20196%20L124%20172%20L124%20316%20L276%20316%20L276%20172%20L296%20196%20L340%20170%20L302%20112%20L250%2092%20C238%20116%20162%20116%20150%2092Z%22%20fill%3D%22%23f97316%22%2F%3E%3Cpath%20d%3D%22M150%2092%20C162%20116%20238%20116%20250%2092%20C236%20104%20164%20104%20150%2092Z%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M124%20172%20L124%20316%20L150%20316%20L150%20150Z%22%20fill%3D%22%23000%22%20opacity%3D%22.06%22%2F%3E%3C%2Fsvg%3E"},{"id":"p2","name":"Kemeja Linen","cat":"Atasan","price":189000,"stock":42,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e0f2fe%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22335%22%20rx%3D%22120%22%20ry%3D%2214%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M156%2086%20L100%20108%20L70%20196%20L74%20300%20L112%20300%20L120%20184%20L124%20322%20L276%20322%20L280%20184%20L288%20300%20L326%20300%20L330%20196%20L300%20108%20L244%2086%20L200%20120Z%22%20fill%3D%22%23f4ede0%22%2F%3E%3Cpath%20d%3D%22M156%2086%20L200%20120%20L180%20150%20L146%20104Z%20M244%2086%20L200%20120%20L220%20150%20L254%20104Z%22%20fill%3D%22%23e3d7c0%22%2F%3E%3Cpath%20d%3D%22M198%20120%20L202%20120%20L202%20322%20L198%20322Z%22%20fill%3D%22%23d6c8ad%22%2F%3E%3Cg%20fill%3D%22%23a8916b%22%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22168%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22210%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22252%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22294%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M236%20170%20h26%20v22%20h-26z%22%20fill%3D%22%23e3d7c0%22%2F%3E%3C%2Fsvg%3E"},{"id":"p3","name":"Hoodie Basic","cat":"Atasan","price":249000,"stock":83,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23ede9fe%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22335%22%20rx%3D%22125%22%20ry%3D%2214%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M150%20110%20C150%2060%20250%2060%20250%20110%20L300%20126%20L334%20230%20L330%20300%20L292%20300%20L284%20200%20L284%20322%20L116%20322%20L116%20200%20L108%20300%20L70%20300%20L66%20230%20L100%20126Z%22%20fill%3D%22%236d28d9%22%2F%3E%3Cpath%20d%3D%22M160%20112%20C160%2078%20240%2078%20240%20112%20C226%20138%20174%20138%20160%20112Z%22%20fill%3D%22%234c1d95%22%2F%3E%3Cpath%20d%3D%22M150%20250%20h100%20v44%20h-100z%22%20fill%3D%22%235b21b6%22%2F%3E%3Cpath%20d%3D%22M188%20132%20l-4%2052%20M212%20132%20l4%2052%22%20stroke%3D%22%23ddd6fe%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"},{"id":"p4","name":"Celana Chino","cat":"Bawahan","price":199000,"stock":41,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23fef3c7%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22350%22%20rx%3D%22110%22%20ry%3D%2212%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M128%2060%20L272%2060%20L284%20340%20L218%20340%20L200%20150%20L182%20340%20L116%20340Z%22%20fill%3D%22%23b08850%22%2F%3E%3Cpath%20d%3D%22M128%2060%20h144%20v22%20h-144z%22%20fill%3D%22%238c6a3c%22%2F%3E%3Cpath%20d%3D%22M200%2082%20L200%20150%22%20stroke%3D%22%238c6a3c%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M140%2096%20q30%2020%2044%20-8%20M260%2096%20q-30%2020%20-44%20-8%22%20stroke%3D%22%238c6a3c%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2271%22%20r%3D%225%22%20fill%3D%22%23e9d5a8%22%2F%3E%3C%2Fsvg%3E"},{"id":"p5","name":"Jaket Denim","cat":"Atasan","price":329000,"stock":121,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23dbeafe%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22335%22%20rx%3D%22125%22%20ry%3D%2214%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M154%2084%20L96%20108%20L64%20220%20L70%20300%20L110%20300%20L118%20196%20L120%20322%20L280%20322%20L282%20196%20L290%20300%20L330%20300%20L336%20220%20L304%20108%20L246%2084%20L200%20112Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Cpath%20d%3D%22M154%2084%20L200%20112%20L176%20160%20L136%20100Z%20M246%2084%20L200%20112%20L224%20160%20L264%20100Z%22%20fill%3D%22%232c5591%22%2F%3E%3Cpath%20d%3D%22M198%20112%20h4%20v210%20h-4z%22%20fill%3D%22%231e3f73%22%2F%3E%3Cpath%20d%3D%22M134%20176%20h44%20v36%20h-44z%20M222%20176%20h44%20v36%20h-44z%22%20fill%3D%22%232c5591%22%2F%3E%3Cg%20fill%3D%22%23e2b04a%22%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22150%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22200%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22250%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22296%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M120%20300%20h160%22%20stroke%3D%22%232c5591%22%20stroke-width%3D%228%22%2F%3E%3C%2Fsvg%3E"},{"id":"p6","name":"Topi Baseball","cat":"Aksesori","price":59000,"stock":119,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23dcfce7%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22290%22%20rx%3D%22140%22%20ry%3D%2214%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M90%20250%20C90%20140%20310%20140%20310%20250Z%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M90%20250%20C150%20238%20300%20236%20360%20262%20C330%20282%20250%20282%20200%20270%20C150%20262%20110%20262%2090%20250Z%22%20fill%3D%22%23166534%22%2F%3E%3Cpath%20d%3D%22M200%20146%20L200%20250%20M150%20160%20C160%20200%20160%20230%20156%20250%20M250%20160%20C240%20200%20240%20230%20244%20250%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20opacity%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22146%22%20r%3D%229%22%20fill%3D%22%2314532d%22%2F%3E%3Cpath%20d%3D%22M168%20214%20h64%22%20stroke%3D%22%23bbf7d0%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"},{"id":"p7","name":"Tote Bag Kanvas","cat":"Aksesori","price":69000,"stock":138,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23f5f5f4%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22345%22%20rx%3D%22115%22%20ry%3D%2212%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M150%20150%20C150%2060%20250%2060%20250%20150%22%20stroke%3D%22%23a8916b%22%20stroke-width%3D%2214%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M110%20140%20L290%20140%20L304%20336%20L96%20336Z%22%20fill%3D%22%23e7dcc5%22%2F%3E%3Cpath%20d%3D%22M110%20140%20L290%20140%20L292%20166%20L108%20166Z%22%20fill%3D%22%23d9cab0%22%2F%3E%3Cpath%20d%3D%22M150%20206%20h100%20v70%20h-100z%22%20fill%3D%22none%22%20stroke%3D%22%23a8916b%22%20stroke-width%3D%226%22%20stroke-dasharray%3D%2210%208%22%2F%3E%3Cpath%20d%3D%22M176%20241%20l16%2016%20l34%20-34%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%2210%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"},{"id":"p8","name":"Kaos Kaki (3 pasang)","cat":"Aksesori","price":45000,"stock":148,"img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23fce7f3%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22340%22%20rx%3D%22130%22%20ry%3D%2212%22%20fill%3D%22%23000%22%20opacity%3D%22.07%22%2F%3E%3Cg%20transform%3D%22rotate(-8%20150%20200)%22%3E%3Cpath%20d%3D%22M120%2070%20h64%20v170%20c0%2030%20-10%2040%20-40%2060%20l-30%2020%20c-30%2016%20-54%20-20%20-26%20-42%20l32%20-28z%22%20fill%3D%22%23db2777%22%2F%3E%3Cpath%20d%3D%22M120%2070%20h64%20v24%20h-64z%22%20fill%3D%22%239d174d%22%2F%3E%3Cpath%20d%3D%22M120%20130%20h64%20M120%20162%20h64%22%20stroke%3D%22%23fbcfe8%22%20stroke-width%3D%2212%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(10%20250%20200)%22%3E%3Cpath%20d%3D%22M218%2070%20h64%20v170%20c0%2030%20-10%2040%20-40%2060%20l-30%2020%20c-30%2016%20-54%20-20%20-26%20-42%20l32%20-28z%22%20fill%3D%22%23f472b6%22%2F%3E%3Cpath%20d%3D%22M218%2070%20h64%20v24%20h-64z%22%20fill%3D%22%23be185d%22%2F%3E%3Cpath%20d%3D%22M218%20130%20h64%20M218%20162%20h64%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"}],"banner":{"text":"Ini contoh website toko dari Paket Jadi Maep Digital.","link":"https://maepdigital.my.id/#harga","linkText":"Lihat paket"}}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("toko-data").textContent);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const ini = s => (String(s).trim().split(/\s+/).map(w => w[0]).join("").slice(0,2) || "T").toUpperCase();
+const P = (D.products || []).filter(p => p && p.name && p.hidden !== true);
+const wa = String(D.wa || "").replace(/\D/g, "").replace(/^0/, "62");
+const KEY = "toko-cart-" + (D.store || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const showStock = D.showStock !== false;
+
+/* theme & meta */
+if (Array.isArray(D.accent) && D.accent.length === 3) ["--a0","--a1","--a2"].forEach((k,i) => document.documentElement.style.setProperty(k, D.accent[i]));
+document.title = D.store + (D.tagline ? " · " + D.tagline : "");
+const desc = (D.about || D.tagline || "").slice(0, 160);
+document.querySelector('meta[name="description"]').content = desc;
+document.querySelector('meta[property="og:title"]').content = D.store;
+document.querySelector('meta[property="og:description"]').content = desc;
+if (D.logo) document.querySelector('link[rel="icon"]').href = D.logo;
+
+/* header & hero */
+const logoHtml = cls => D.logo ? `<img src="${esc(D.logo)}" alt="">` : esc(ini(D.store));
+$("#lg").innerHTML = logoHtml(); if (D.logo) $("#lg").classList.add("img");
+$("#nm").textContent = $("#nmF").textContent = D.store;
+$("#yr").textContent = new Date().getFullYear();
+$("#tag").textContent = D.tagline || D.store;
+$("#sub").textContent = D.heroText || (P.length ? `Pilih produk favoritmu, masukkan ke keranjang, lalu pesan langsung lewat WhatsApp.` : "");
+if (D.hours) { $("#openPill").hidden = false; $("#openTxt").textContent = D.hours; }
+if (wa) { const h = $("#waHero"); h.hidden = false; h.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${D.store}, saya mau tanya produk.`)}`; }
+const pics = P.filter(p => p.img).slice(0, 3);
+$("#art").innerHTML = pics.length >= 2 ? pics.map(p => `<div class="t glass"><img src="${esc(p.img)}" alt=""></div>`).join("")
+  : `<div class="big glass">${D.logo ? `<img src="${esc(D.logo)}" alt="">` : `<span style="font-size:120px;font-weight:800">${esc(ini(D.store))}</span>`}</div>`;
+if (D.credit !== false) $("#credit").innerHTML = ` · Dibuat dengan <a href="https://maepdigital.my.id/" target="_blank" rel="noopener">Dashboard Jualan</a>`;
+
+if (D.banner && D.banner.text) { const b = $("#banner"); b.hidden = false; b.innerHTML = esc(D.banner.text) + (D.banner.link ? ` <a href="${esc(D.banner.link)}">${esc(D.banner.linkText || "Selengkapnya")} →</a>` : ""); }
+/* info strip */
+const info = [];
+if (D.shipping) info.push(["🚚", "Pengiriman", D.shipping]);
+if (D.hours) info.push(["⏰", "Jam buka", D.hours]);
+if (D.address) info.push(["📍", "Lokasi", D.address.split("\n")[0]]);
+if (D.payment) info.push(["💳", "Pembayaran", D.payment.split("\n")[0]]);
+$("#info").innerHTML = info.slice(0,4).map(([i,t,v]) => `<div class="glass"><span class="ic">${i}</span><span><b>${esc(t)}</b>${esc(v)}</span></div>`).join("");
+if (!info.length) $("#info").hidden = true;
+
+/* about & contact */
+$("#aboutH").textContent = "Tentang " + D.store;
+$("#about").textContent = D.about || "";
+$("#lgBig").innerHTML = logoHtml(); if (!D.logo) $("#lgBig").classList.add("txt");
+const ct = [];
+if (wa) ct.push(`<a class="glass" href="https://wa.me/${wa}" target="_blank" rel="noopener"><span class="ic">💬</span><span><b>WhatsApp</b><span>${esc(D.wa)}</span></span></a>`);
+if (D.address) ct.push(`${D.maps ? `<a class="glass" href="${esc(D.maps)}" target="_blank" rel="noopener">` : `<div class="glass">`}<span class="ic">📍</span><span><b>Alamat</b><span>${esc(D.address)}</span></span>${D.maps ? "</a>" : "</div>"}`);
+if (D.hours) ct.push(`<div class="glass"><span class="ic">⏰</span><span><b>Jam buka</b><span>${esc(D.hours)}</span></span></div>`);
+const ig = String(D.instagram || "").replace(/^@/, "").trim();
+if (ig) ct.push(`<a class="glass" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener"><span class="ic">📸</span><span><b>Instagram</b><span>@${esc(ig)}</span></span></a>`);
+const tt = String(D.tiktok || "").replace(/^@/, "").trim();
+if (tt) ct.push(`<a class="glass" href="https://www.tiktok.com/@${encodeURIComponent(tt)}" target="_blank" rel="noopener"><span class="ic">🎵</span><span><b>TikTok</b><span>@${esc(tt)}</span></span></a>`);
+if (D.payment) ct.push(`<div class="glass"><span class="ic">💳</span><span><b>Pembayaran</b><span>${esc(D.payment)}</span></span></div>`);
+$("#contact").innerHTML = ct.join("");
+if (!D.about) $("#tentang").hidden = true;
+if (!ct.length) $("#kontak").hidden = true;
+
+/* catalog */
+let cart = {}; try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+for (const id of Object.keys(cart)) if (!P.some(p => p.id === id)) delete cart[id];
+const st = { cat: "Semua", q: "" };
+const cats = ["Semua", ...new Set(P.map(p => p.cat).filter(Boolean))];
+$("#cats").innerHTML = cats.length > 2 ? cats.map(c => `<button data-cat="${esc(c)}" aria-pressed="${c === st.cat}">${esc(c)}</button>`).join("") : "";
+const stockOf = p => (typeof p.stock === "number" ? p.stock : Infinity);
+function card(p){
+  const s = stockOf(p), q = cart[p.id] || 0, out = s <= 0;
+  const badge = out ? `<span class="badge out">Stok habis</span>` : (showStock && s <= 5 ? `<span class="badge low">Sisa ${s}</span>` : "");
+  return `<article class="prod glass"><div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="ini">${esc(ini(p.name))}</div>`}${badge}</div>
+    <div class="pb">${p.cat ? `<span class="cat">${esc(p.cat)}</span>` : ""}<h3>${esc(p.name)}</h3>${p.desc ? `<span class="cat" style="margin:-2px 0 6px">${esc(p.desc)}</span>` : ""}<span class="pr">${rp(p.price)}</span>
+    ${out ? `<button class="btn add" disabled>Stok habis</button>` : q ? `<div class="step"><button data-dec="${esc(p.id)}" aria-label="Kurangi ${esc(p.name)}">−</button><b>${q}</b><button data-inc="${esc(p.id)}" aria-label="Tambah ${esc(p.name)}">+</button></div>` : `<button class="btn acc add" data-inc="${esc(p.id)}">+ Keranjang</button>`}</div></article>`;
+}
+function renderGrid(){
+  const q = st.q.toLowerCase();
+  const list = P.filter(p => (st.cat === "Semua" || p.cat === st.cat) && (!q || (p.name + " " + (p.cat||"")).toLowerCase().includes(q)));
+  $("#grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty glass" style="grid-column:1/-1">Produk tidak ditemukan.</div>`;
+  $("#pcount").textContent = `${P.length} produk`;
+}
+/* cart */
+const items = () => Object.entries(cart).map(([id,q]) => ({p: P.find(x => x.id === id), q})).filter(x => x.p && x.q > 0);
+const cartTotal = () => items().reduce((a,{p,q}) => a + p.price*q, 0);
+function saveCart(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e) {} }
+function change(id, d){
+  const p = P.find(x => x.id === id); if (!p) return;
+  const n = Math.max(0, Math.min(stockOf(p), (cart[id] || 0) + d));
+  if (d > 0 && n === (cart[id] || 0)) { toast("Stok tidak cukup"); return; }
+  if (n) cart[id] = n; else delete cart[id];
+  saveCart(); renderGrid(); renderCart();
+  if (d > 0) toast("Ditambahkan ke keranjang");
+}
+function renderCart(){
+  const it = items(), n = it.reduce((a,x) => a + x.q, 0), t = cartTotal();
+  $("#cartN").hidden = !n; $("#cartN").textContent = n;
+  $("#minibar").hidden = !n || !$("#drawer").hidden; $("#mbN").textContent = `${n} barang`; $("#mbT").textContent = rp(t);
+  $("#cartT").textContent = rp(t);
+  $("#cartList").innerHTML = it.length ? it.map(({p,q}) => `<div class="ci"><div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="">` : `<div class="ini">${esc(ini(p.name))}</div>`}</div>
+    <div><b>${esc(p.name)}</b><small>${rp(p.price)} × ${q} = ${rp(p.price*q)}</small></div>
+    <div class="step"><button data-dec="${esc(p.id)}" aria-label="Kurangi">−</button><b>${q}</b><button data-inc="${esc(p.id)}" aria-label="Tambah">+</button></div></div>`).join("")
+    : `<div class="empty">Keranjang masih kosong.</div>`;
+  $("#orderForm").hidden = !it.length; $("#sendWa").disabled = !it.length || !wa; $("#noWa").hidden = !!wa;
+}
+let mode = "kirim";
+function openCart(){ $("#drawer").hidden = false; $("#scrim").hidden = false; document.body.style.overflow = "hidden"; renderCart(); $("#closeCart").focus(); }
+function closeCart(){ $("#drawer").hidden = true; $("#scrim").hidden = true; document.body.style.overflow = ""; renderCart(); }
+let tt2; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt2); tt2 = setTimeout(() => t.classList.remove("on"), 1600); }
+
+document.addEventListener("click", e => {
+  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), c = e.target.closest("[data-cat]"), m = e.target.closest("[data-m]");
+  if (inc) change(inc.dataset.inc, 1); else if (dec) change(dec.dataset.dec, -1);
+  else if (c) { st.cat = c.dataset.cat; $$("#cats button").forEach(b => b.setAttribute("aria-pressed", b === c)); renderGrid(); }
+  else if (m) { mode = m.dataset.m; $$("[data-m]").forEach(b => b.setAttribute("aria-pressed", b === m)); $("#addrL").hidden = mode !== "kirim"; }
+});
+$("#q").addEventListener("input", e => { st.q = e.target.value.trim(); renderGrid(); });
+$("#cartBtn").onclick = openCart; $("#mbBtn").onclick = openCart; $("#closeCart").onclick = closeCart; $("#scrim").onclick = closeCart;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#drawer").hidden) closeCart(); });
+$("#sendWa").onclick = () => {
+  const nama = $("#fNama").value.trim(), alamat = $("#fAlamat").value.trim(), cat = $("#fCatatan").value.trim();
+  if (!nama) { $("#fNama").focus(); toast("Isi nama kamu dulu"); return; }
+  if (mode === "kirim" && !alamat) { $("#fAlamat").focus(); toast("Isi alamat pengiriman"); return; }
+  const lines = [`Halo ${D.store}, saya mau pesan:`, "", ...items().map(({p,q},i) => `${i+1}. ${p.name} x${q} = ${rp(p.price*q)}`), "", `*Total: ${rp(cartTotal())}*`, "",
+    `Nama: ${nama}`, mode === "kirim" ? `Dikirim ke: ${alamat}` : "Ambil di toko", ...(cat ? [`Catatan: ${cat}`] : []), "", mode === "kirim" ? "Mohon info total ongkir dan cara pembayarannya. Terima kasih!" : "Mohon info kapan pesanan bisa diambil dan cara pembayarannya. Terima kasih!"];
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+  cart = {}; saveCart(); renderGrid(); closeCart(); toast("Pesanan dibuka di WhatsApp");
+};
+renderGrid(); renderCart();
+</script>
+</body>
+</html>

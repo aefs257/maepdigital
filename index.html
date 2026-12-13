@@ -78,14 +78,14 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.015em;line-height:1.15;marg
 .step{padding:24px}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:12px}
 .step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--mute);font-size:15px}
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:20px;justify-content:center}
-@media(max-width:760px){.prices{grid-template-columns:1fr}}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+@media(max-width:960px){.prices{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
 .price{padding:28px;display:flex;flex-direction:column;position:relative}
 .price.best{border:2px solid #fb9a4e}
 .price .tag{position:absolute;top:-13px;left:28px;background:linear-gradient(180deg,#fb9a4e,#ea580c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
 .price h3{margin:0;font-size:20px}
 .price .amt{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:8px 0 0}
-.price .amt small{font-size:15px;font-weight:500;color:var(--mute)}
+.price .amt small{display:block;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:-4px}
 .price .desc{color:var(--mute);margin:4px 0 18px;font-size:15px}
 .price ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px;font-size:15px}
 .price li::before{content:"✓";color:#16a34a;font-weight:700;margin-right:9px}
@@ -111,6 +111,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
     <div class="logo"><b>M</b>Maep Digital</div>
     <nav aria-label="Navigasi">
       <a href="#fitur" class="hide-m">Fitur</a>
+      <a href="#website" class="hide-m">Website toko</a>
       <a href="#harga" class="hide-m">Harga</a>
       <a href="#faq" class="hide-m">FAQ</a>
       <a class="btn dark" href="demo/" style="padding:9px 18px">Coba demo</a>
@@ -126,7 +127,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
         <a class="btn hl" href="demo/">Coba demo gratis →</a>
         <a class="btn" href="#harga">Lihat harga</a>
       </div>
-      <ul class="checks"><li>Tanpa install aplikasi</li><li>Pakai logo &amp; warna tokomu</li><li>Laporan Excel sekali klik</li></ul>
+      <ul class="checks"><li>Tanpa install aplikasi</li><li>Pakai logo &amp; warna tokomu</li><li>Plus website toko sendiri</li></ul>
     </div>
     <div class="hero-shot">
       <div class="main glass"><img src="img/dash.jpg" alt="Tampilan dashboard: omzet, jumlah pesanan, capaian target, dan grafik omzet per bulan" width="1600" height="1012"></div>
@@ -139,12 +140,12 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
   <div class="wrap">
     <div class="center"><h2>Semua yang dibutuhkan toko kecil</h2><p class="sub">Tidak perlu belajar software akuntansi. Buka, catat, selesai.</p></div>
     <div class="grid">
-      <div class="feat glass"><div class="ic">📊</div><h3>Omzet &amp; target</h3><p>Omzet, jumlah pesanan, dan rata-rata belanja per bulan, lengkap dengan perbandingan bulan lalu.</p></div>
+      <div class="feat glass"><div class="ic">📊</div><h3>Omzet &amp; target</h3><p>Omzet, pesanan, dan rata-rata belanja per bulan, dipisah online dan toko, dibanding bulan lalu.</p></div>
       <div class="feat glass"><div class="ic">🧾</div><h3>Invoice, kuitansi, struk</h3><p>Download PDF atau gambar, lalu kirim lewat WhatsApp. Ada logo toko dan terbilang otomatis.</p></div>
       <div class="feat glass"><div class="ic">📦</div><h3>Stok produk</h3><p>Stok berkurang otomatis setiap ada pesanan. Produk yang hampir habis diberi tanda.</p></div>
       <div class="feat glass"><div class="ic">👥</div><h3>Data pelanggan</h3><p>Total belanja, jumlah pesanan, dan tanggal terakhir beli tiap pelanggan.</p></div>
       <div class="feat glass"><div class="ic">📗</div><h3>Laporan Excel</h3><p>File .xlsx rapi: ringkasan per bulan, daftar pesanan, dan rincian barang, siap dicetak.</p></div>
-      <div class="feat glass"><div class="ic">🛒</div><h3>Online &amp; toko</h3><p>Pisahkan penjualan online dan offline untuk melihat saluran mana yang paling laku.</p></div>
+      <div class="feat glass"><div class="ic">🌐</div><h3>Website toko</h3><p>Buat website katalog dari daftar produkmu. Pembeli pilih barang, pesanan masuk ke WhatsApp.</p></div>
       <div class="feat glass"><div class="ic">🎨</div><h3>Logo &amp; warna sendiri</h3><p>Ganti nama toko, unggah logo, dan pilih warna aksen. Langsung terasa milik tokomu.</p></div>
       <div class="feat glass"><div class="ic">📱</div><h3>HP &amp; laptop</h3><p>Tampilan menyesuaikan layar, ada mode gelap. Bisa dipasang di layar utama HP.</p></div>
     </div>
@@ -167,6 +168,23 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
       <div class="txt"><h3>Tampil dengan identitas tokomu</h3><p>Masukkan nama toko, unggah logo, dan pilih dari 8 warna aksen. Logo ikut tampil di invoice, kuitansi, dan struk.</p></div>
       <div class="shot glass"><img src="img/set.jpg" alt="Jendela pengaturan toko: nama, logo, dan warna aksen" width="1400" height="885" loading="lazy"></div>
     </div>
+  </div>
+</section>
+
+<section id="website">
+  <div class="wrap">
+    <div class="center"><h2>Bonus: website toko sendiri</h2><p class="sub">Dari daftar produk di dashboard, buat website katalog dengan satu klik. Pembeli memilih barang, mengisi alamat, lalu pesanannya langsung terkirim ke WhatsApp-mu dalam format rapi.</p></div>
+    <div class="hero-shot" style="max-width:980px;margin:0 auto 30px">
+      <div class="main glass"><img src="img/toko.jpg" alt="Contoh website toko: judul toko, tombol lihat produk dan chat WhatsApp, foto produk" width="1400" height="875" loading="lazy"></div>
+      <div class="phone glass"><img src="img/toko-m.jpg" alt="Website toko di HP dengan keranjang belanja" width="600" height="1022" loading="lazy"></div>
+    </div>
+    <div class="grid" style="margin-top:60px">
+      <div class="feat glass"><div class="ic">🛍️</div><h3>Katalog &amp; kategori</h3><p>Foto, harga, kategori, pencarian, dan tanda stok habis.</p></div>
+      <div class="feat glass"><div class="ic">🧺</div><h3>Keranjang belanja</h3><p>Pembeli bisa memilih banyak barang sekaligus, total dihitung otomatis.</p></div>
+      <div class="feat glass"><div class="ic">💬</div><h3>Pesan ke WhatsApp</h3><p>Daftar barang, total, nama, dan alamat terkirim rapi ke WhatsApp toko.</p></div>
+      <div class="feat glass"><div class="ic">📍</div><h3>Info toko lengkap</h3><p>Tentang toko, jam buka, alamat, Google Maps, Instagram, dan TikTok.</p></div>
+    </div>
+    <div class="cta" style="justify-content:center;margin-top:26px"><a class="btn dark" href="toko/">Lihat contoh website toko →</a></div>
   </div>
 </section>
 
@@ -196,19 +214,26 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
         <h3>Template</h3>
         <div class="amt">Rp99.000 <small>sekali bayar</small></div>
         <p class="desc">Pasang dan atur sendiri, lengkap dengan panduan.</p>
-        <ul><li>File dashboard lengkap semua fitur</li><li>Panduan PDF bergambar</li><li>Logo, nama &amp; warna toko sendiri</li><li>Bantuan WhatsApp 30 hari</li><li>Lisensi untuk 1 toko</li></ul>
-        <a class="btn dark" data-order="Template (Rp99.000)" href="#kontak">Beli Template</a>
+        <ul><li>File dashboard lengkap semua fitur</li><li>Pembuat website toko (pasang sendiri)</li><li>Panduan PDF bergambar</li><li>Logo, nama &amp; warna toko sendiri</li><li>Bantuan WhatsApp 30 hari</li></ul>
+        <a class="btn dark" data-order="paket Template (Rp99.000)" href="#kontak">Beli Template</a>
+      </div>
+      <div class="price glass">
+        <h3>Pasang Dashboard</h3>
+        <div class="amt">Rp299.000 <small>sekali bayar</small></div>
+        <p class="desc">Dashboard pribadi kami siapkan, tinggal pakai.</p>
+        <ul><li>Semua isi paket Template</li><li>Kami pasang logo, warna &amp; produk awal</li><li>Dashboard online di alamat web sendiri*</li><li>Sesi panduan via video call</li><li>Bantuan WhatsApp 90 hari</li></ul>
+        <a class="btn dark" data-order="paket Pasang Dashboard (Rp299.000)" href="#kontak">Pesan Pasang Dashboard</a>
       </div>
       <div class="price glass best">
-        <span class="tag">Paling praktis</span>
-        <h3>Pasang &amp; Kustom</h3>
-        <div class="amt">Rp299.000 <small>sekali bayar</small></div>
-        <p class="desc">Kami siapkan semuanya, kamu tinggal pakai.</p>
-        <ul><li>Semua isi paket Template</li><li>Kami pasang logo, warna &amp; produk awal</li><li>Online di alamat web sendiri*</li><li>Sesi panduan pemakaian via video call</li><li>Bantuan WhatsApp 90 hari</li></ul>
-        <a class="btn hl" data-order="Pasang & Kustom (Rp299.000)" href="#kontak">Pesan Pasang &amp; Kustom</a>
+        <span class="tag">Paling lengkap</span>
+        <h3>Paket Jadi</h3>
+        <div class="amt">Rp499.000 <small>sekali bayar</small></div>
+        <p class="desc">Dashboard pribadi + website toko, semua kami siapkan.</p>
+        <ul><li>Semua isi Pasang Dashboard</li><li><b>Website toko online</b> di domain sendiri*</li><li>Kami input hingga 30 produk + foto</li><li>Pesanan website langsung ke WhatsApp</li><li>1x update website gratis dalam 30 hari</li></ul>
+        <a class="btn hl" data-order="Paket Jadi (Rp499.000)" href="#kontak">Pesan Paket Jadi</a>
       </div>
     </div>
-    <p class="note">*Biaya domain (misalnya .my.id atau .biz.id) dibayar terpisah sesuai harga penyedia domain.</p>
+    <p class="note">*Biaya domain (misalnya .my.id atau .biz.id, mulai belasan ribu per tahun) dibayar terpisah sesuai harga penyedia domain.</p>
   </div>
 </section>
 
@@ -220,6 +245,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
       <details class="glass"><summary>Bisa dipakai di HP dan laptop sekaligus?</summary><p>Bisa dibuka di keduanya, tapi datanya tidak tersinkron otomatis. Pilih satu perangkat utama untuk mencatat, lalu pindahkan data dengan fitur Cadangkan dan Pulihkan kalau perlu.</p></details>
       <details class="glass"><summary>Perlu internet?</summary><p>Saat pertama dibuka perlu internet. Setelah itu mencatat pesanan, membuat invoice, dan ekspor Excel berjalan di perangkatmu sendiri.</p></details>
       <details class="glass"><summary>Ada biaya bulanan?</summary><p>Tidak ada. Sekali bayar. Yang mungkin berbayar hanya domain kalau kamu ingin alamat web sendiri (paket Pasang &amp; Kustom).</p></details>
+      <details class="glass"><summary>Apa bedanya dashboard dan website toko?</summary><p><b>Dashboard</b> hanya untuk kamu: mencatat pesanan, omzet, stok, dan invoice. <b>Website toko</b> untuk pembeli: melihat katalog dan memesan lewat WhatsApp. Website dibuat dari daftar produk di dashboard, jadi harga dan foto cukup diatur di satu tempat. Setelah mengubah produk, buat ulang website lalu unggah lagi (di Paket Jadi, 1x update pertama kami bantu).</p></details>
       <details class="glass"><summary>Bisa dipakai untuk beberapa kasir atau cabang?</summary><p>Versi ini dirancang untuk satu toko dengan satu perangkat pencatat utama. Untuk banyak kasir atau cabang yang datanya tergabung, hubungi kami untuk dibicarakan.</p></details>
       <details class="glass"><summary>Boleh saya jual ulang?</summary><p>Tidak. Satu pembelian berlaku untuk satu toko. Kalau kamu ingin menjual ke klienmu, hubungi kami untuk lisensi reseller.</p></details>
     </div>
@@ -250,8 +276,8 @@ const TOKO_URL = "";  // opsional: link toko produk digital (mis. Lynk.id / Maya
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("[data-order]").forEach(a => {
   const paket = a.dataset.order;
-  if (TOKO_URL && paket.startsWith("Template")) { a.href = TOKO_URL; a.target = "_blank"; a.rel = "noopener"; return; }
-  if (WA) { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(paket ? `Halo, saya tertarik dengan Dashboard Jualan paket ${paket}.` : "Halo, saya tertarik dengan Dashboard Jualan. Boleh minta info lebih lanjut?")}`; a.target = "_blank"; a.rel = "noopener"; }
+  if (TOKO_URL && paket.includes("Template")) { a.href = TOKO_URL; a.target = "_blank"; a.rel = "noopener"; return; }
+  if (WA) { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(paket ? `Halo Maep Digital, saya tertarik dengan ${paket} Dashboard Jualan.` : "Halo Maep Digital, saya tertarik dengan Dashboard Jualan. Boleh minta info lebih lanjut?")}`; a.target = "_blank"; a.rel = "noopener"; }
 });
 if (!WA) document.getElementById("waNote").hidden = false;
 </script>
