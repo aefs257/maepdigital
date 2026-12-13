@@ -1232,7 +1232,7 @@ $("#setForm").addEventListener("submit", () => {
 /* ---------- Events ---------- */
 $$("nav button").forEach(b => b.onclick = () => go(b.dataset.view));
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go); });
-$$(".seg button").forEach(b => b.onclick = () => { state.ch = b.dataset.ch; $$(".seg button").forEach(x => x.setAttribute("aria-pressed", x===b)); renderDash(); });
+$$(".seg button[data-ch]").forEach(b => b.onclick = () => { state.ch = b.dataset.ch; $$(".seg button[data-ch]").forEach(x => x.setAttribute("aria-pressed", x===b)); renderDash(); });
 $("#monthSel").onchange = e => { state.month = e.target.value; state.year = +state.month.slice(0,4); renderDash(); };
 $("#yrs").onclick = e => { const b = e.target.closest("[data-year]"); if (b) { state.year = +b.dataset.year; renderRevenue(); } };
 $("#toggleTable").onclick = () => { state.table = !state.table; $("#revTable").hidden = !state.table; $("#toggleTable").textContent = state.table ? "Sembunyikan tabel" : "Lihat tabel"; };
