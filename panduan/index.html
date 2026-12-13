@@ -48,7 +48,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 40px}
   </header>
 
   <h1>Video panduan Dashboard Jualan</h1>
-  <p class="sub">Tonton sesuai paket yang kamu beli. Setiap video sekitar 1 menit, dengan penjelasan langkah demi langkah di layar.</p>
+  <p class="sub">Tonton sesuai paket yang kamu beli. Setiap video 1–2 menit, dengan <b>narasi suara</b> dan teks penjelasan langkah demi langkah di layar.</p>
 
   <div class="tabs glass" role="group" aria-label="Pilih paket">
     <button data-pk="all" aria-pressed="true">Semua video</button>
@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 40px}
     <button data-pk="pasang" aria-pressed="false">Pasang Dashboard</button>
     <button data-pk="jadi" aria-pressed="false">Paket Jadi</button>
   </div>
-  <p class="note" id="note">Video tidak bersuara. Ikuti teks penjelasan di bagian bawah atau atas video.</p>
+  <p class="note" id="note">🔊 Nyalakan suara HP atau laptop. Semua video dilengkapi narasi bahasa Indonesia.</p>
 
   <div class="grid" id="grid"></div>
 </div>
@@ -64,17 +64,17 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 40px}
 
 <script>
 const V = [
-  ["01-buka-dan-atur-toko","Buka & atur tokomu","Membuka dashboard, lalu mengganti nama, logo, dan warna toko. Menghapus data contoh.","1:01",["template","pasang","jadi"]],
-  ["02-produk-dan-stok","Produk & stok","Menambah produk, mengubah harga dan stok, serta memasang foto produk.","0:56",["template","pasang","jadi"]],
-  ["03-pesanan-dan-invoice","Catat pesanan & kirim invoice","Mencatat penjualan, lalu membuat invoice, kuitansi, atau struk untuk pelanggan.","1:20",["template","pasang","jadi"]],
-  ["04-laporan-dan-excel","Laporan omzet & ekspor Excel","Membaca dashboard, mengatur target bulanan, dan mengunduh laporan Excel.","0:53",["template","pasang","jadi"]],
-  ["05-cadangkan-data","Cadangkan & pulihkan data","Supaya data penjualan aman dan bisa dipindah ke HP atau laptop lain.","0:52",["template","pasang","jadi"]],
-  ["06-website-toko","Membuat website toko","Membuat website katalog dari daftar produk, lalu mengunduhnya.","1:01",["template","jadi"]],
-  ["07-pakai-di-hp","Pakai di HP","Memasang dashboard di layar utama HP, mencatat pesanan, dan mengirim kuitansi.","0:47",["template","pasang","jadi"],1],
-  ["08-cara-pembeli-memesan","Cara pembeli memesan","Website toko dari sisi pembeli: pilih produk, isi keranjang, pesan lewat WhatsApp.","0:51",["jadi"],1],
+  ["01-buka-dan-atur-toko","Buka & atur tokomu","Membuka dashboard, lalu mengganti nama, logo, dan warna toko. Menghapus data contoh.","1:47",["template","pasang","jadi"]],
+  ["02-produk-dan-stok","Produk & stok","Menambah produk, mengubah harga dan stok, serta memasang foto produk.","1:30",["template","pasang","jadi"]],
+  ["03-pesanan-dan-invoice","Catat pesanan & kirim invoice","Mencatat penjualan, lalu membuat invoice, kuitansi, atau struk untuk pelanggan.","2:08",["template","pasang","jadi"]],
+  ["04-laporan-dan-excel","Laporan omzet & ekspor Excel","Membaca dashboard, mengatur target bulanan, dan mengunduh laporan Excel.","1:35",["template","pasang","jadi"]],
+  ["05-cadangkan-data","Cadangkan & pulihkan data","Supaya data penjualan aman dan bisa dipindah ke HP atau laptop lain.","1:33",["template","pasang","jadi"]],
+  ["06-website-toko","Membuat website toko","Membuat website katalog dari daftar produk, lalu mengunduhnya.","1:40",["template","jadi"]],
+  ["07-pakai-di-hp","Pakai di HP","Memasang dashboard di layar utama HP, mencatat pesanan, dan mengirim kuitansi.","1:21",["template","pasang","jadi"],1],
+  ["08-cara-pembeli-memesan","Cara pembeli memesan","Website toko dari sisi pembeli: pilih produk, isi keranjang, pesan lewat WhatsApp.","1:24",["jadi"],1],
 ];
 const NOTE = {
-  all: "Video tidak bersuara. Ikuti teks penjelasan di bagian bawah atau atas video.",
+  all: "🔊 Nyalakan suara HP atau laptop. Semua video dilengkapi narasi bahasa Indonesia.",
   template: "Paket Template: tonton video 1 sampai 7. Untuk mengonlinekan dashboard atau website, ikuti juga Panduan PDF bagian 13.",
   pasang: "Pasang Dashboard: dashboard sudah kami siapkan. Mulai dari video 2. Video 1 berguna kalau ingin mengganti logo atau warna sendiri.",
   jadi: "Paket Jadi: dashboard dan website toko sudah kami siapkan. Tonton video 2–5 dan 7 untuk mencatat penjualan, lalu video 8 untuk melihat cara pembeli memesan.",
