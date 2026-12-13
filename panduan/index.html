@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Panduan Dashboard Jualan — Maep Digital</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Video panduan memakai Dashboard Jualan dan website toko dari Maep Digital.">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1b1e2c">
+<style>
+:root{--ink:#141622;--mute:#5d6275;--hl:#ea580c;--glass:rgba(255,255,255,.66);--glass-b:rgba(255,255,255,.85)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#eef0f7;min-height:100vh;line-height:1.5}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 0 0,#f9a8d4aa,transparent 70%),radial-gradient(40vw 40vw at 100% 10%,#93c5fdaa,transparent 70%),radial-gradient(50vw 40vw at 60% 100%,#fdba74aa,transparent 70%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:21px;font-weight:800;letter-spacing:-.03em}
+.logo img{width:38px;height:38px}.logo span{color:var(--hl)}
+.wa{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;color:#fff;text-decoration:none;background:linear-gradient(180deg,#34d399,#16a34a);box-shadow:0 10px 20px -10px #16a34a}
+.glass{background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--glass-b);border-radius:24px;box-shadow:0 20px 50px -30px rgba(20,22,40,.35)}
+h1{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.025em;line-height:1.1;margin:26px 0 10px}
+.sub{color:var(--mute);font-size:17px;margin:0 0 24px;max-width:44em}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;margin-bottom:10px}
+.tabs button{border:0;background:transparent;font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.tabs button[aria-pressed="true"]{background:linear-gradient(180deg,#454b66,#1b1e2c);color:#fff}
+.note{font-size:14px;color:var(--mute);margin:6px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-bottom:50px}
+.v{padding:10px 10px 18px;display:flex;flex-direction:column}
+.v video{width:100%;border-radius:16px;background:#111;display:block}
+.v.tall video{aspect-ratio:720/1558;max-height:520px;object-fit:contain}
+.v .n{margin:14px 8px 2px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hl)}
+.v h2{font-size:19px;margin:0 8px 4px;letter-spacing:-.01em}
+.v p{margin:0 8px;color:var(--mute);font-size:14.5px}
+.v .meta{margin:10px 8px 0;font-size:13px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
+.v .meta a{color:var(--hl);font-weight:600;text-decoration:none}
+.v[hidden]{display:none}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/" aria-label="Maep Digital, beranda"><img src="/img/logo.svg" alt="" width="38" height="38"><b>maep<span>digital</span></b></a>
+    <a class="wa" href="https://wa.me/6282321522630?text=Halo%20Maep%20Digital%2C%20saya%20butuh%20bantuan%20Dashboard%20Jualan." target="_blank" rel="noopener">💬 Bantuan</a>
+  </header>
+
+  <h1>Video panduan Dashboard Jualan</h1>
+  <p class="sub">Tonton sesuai paket yang kamu beli. Setiap video sekitar 1 menit, dengan penjelasan langkah demi langkah di layar.</p>
+
+  <div class="tabs glass" role="group" aria-label="Pilih paket">
+    <button data-pk="all" aria-pressed="true">Semua video</button>
+    <button data-pk="template" aria-pressed="false">Paket Template</button>
+    <button data-pk="pasang" aria-pressed="false">Pasang Dashboard</button>
+    <button data-pk="jadi" aria-pressed="false">Paket Jadi</button>
+  </div>
+  <p class="note" id="note">Video tidak bersuara. Ikuti teks penjelasan di bagian bawah atau atas video.</p>
+
+  <div class="grid" id="grid"></div>
+</div>
+<footer>© <span id="yr"></span> Maep Digital · maepdigital.my.id</footer>
+
+<script>
+const V = [
+  ["01-buka-dan-atur-toko","Buka & atur tokomu","Membuka dashboard, lalu mengganti nama, logo, dan warna toko. Menghapus data contoh.","1:01",["template","pasang","jadi"]],
+  ["02-produk-dan-stok","Produk & stok","Menambah produk, mengubah harga dan stok, serta memasang foto produk.","0:56",["template","pasang","jadi"]],
+  ["03-pesanan-dan-invoice","Catat pesanan & kirim invoice","Mencatat penjualan, lalu membuat invoice, kuitansi, atau struk untuk pelanggan.","1:20",["template","pasang","jadi"]],
+  ["04-laporan-dan-excel","Laporan omzet & ekspor Excel","Membaca dashboard, mengatur target bulanan, dan mengunduh laporan Excel.","0:53",["template","pasang","jadi"]],
+  ["05-cadangkan-data","Cadangkan & pulihkan data","Supaya data penjualan aman dan bisa dipindah ke HP atau laptop lain.","0:52",["template","pasang","jadi"]],
+  ["06-website-toko","Membuat website toko","Membuat website katalog dari daftar produk, lalu mengunduhnya.","1:01",["template","jadi"]],
+  ["07-pakai-di-hp","Pakai di HP","Memasang dashboard di layar utama HP, mencatat pesanan, dan mengirim kuitansi.","0:47",["template","pasang","jadi"],1],
+  ["08-cara-pembeli-memesan","Cara pembeli memesan","Website toko dari sisi pembeli: pilih produk, isi keranjang, pesan lewat WhatsApp.","0:51",["jadi"],1],
+];
+const NOTE = {
+  all: "Video tidak bersuara. Ikuti teks penjelasan di bagian bawah atau atas video.",
+  template: "Paket Template: tonton video 1 sampai 7. Untuk mengonlinekan dashboard atau website, ikuti juga Panduan PDF bagian 13.",
+  pasang: "Pasang Dashboard: dashboard sudah kami siapkan. Mulai dari video 2. Video 1 berguna kalau ingin mengganti logo atau warna sendiri.",
+  jadi: "Paket Jadi: dashboard dan website toko sudah kami siapkan. Tonton video 2–5 dan 7 untuk mencatat penjualan, lalu video 8 untuk melihat cara pembeli memesan.",
+};
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("grid").innerHTML = V.map(([f,t,d,dur,pk,tall],i)=>`
+  <article class="v glass${tall?" tall":""}" data-pk="${pk.join(" ")}">
+    <video controls preload="none" playsinline poster="video/${f}.jpg"><source src="video/${f}.mp4" type="video/mp4"></video>
+    <div class="n">Video ${i+1}${tall?" · tampilan HP":""}</div>
+    <h2>${esc(t)}</h2><p>${esc(d)}</p>
+    <div class="meta"><span>⏱ ${dur}</span><a href="video/${f}.mp4" download>Download video</a></div>
+  </article>`).join("");
+const tabs = document.querySelectorAll(".tabs button");
+function show(pk){
+  tabs.forEach(b=>b.setAttribute("aria-pressed", b.dataset.pk===pk));
+  document.querySelectorAll(".v").forEach(v=>v.hidden = pk!=="all" && !v.dataset.pk.split(" ").includes(pk));
+  document.getElementById("note").textContent = NOTE[pk];
+  history.replaceState(null,"",pk==="all"?location.pathname:"#"+pk);
+}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.pk));
+show(NOTE[location.hash.slice(1)] ? location.hash.slice(1) : "all");
+// Hanya satu video berputar sekaligus
+document.addEventListener("play", e => document.querySelectorAll("video").forEach(v => v!==e.target && v.pause()), true);
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
