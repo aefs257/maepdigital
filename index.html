@@ -233,7 +233,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
       <p class="sub" style="margin:0 auto 24px">Coba demonya dulu. Kalau cocok, pesan lewat WhatsApp.</p>
       <div class="cta">
         <a class="btn" href="demo/">Coba demo</a>
-        <a class="btn hl" id="waMain" data-order="Dashboard Jualan" href="#kontak">Pesan via WhatsApp</a>
+        <a class="btn hl" id="waMain" data-order="" href="#kontak">Pesan via WhatsApp</a>
       </div>
       <p class="note" id="waNote" hidden>Nomor pemesanan sedang disiapkan. Silakan kembali lagi sebentar.</p>
     </div>
@@ -251,7 +251,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("[data-order]").forEach(a => {
   const paket = a.dataset.order;
   if (TOKO_URL && paket.startsWith("Template")) { a.href = TOKO_URL; a.target = "_blank"; a.rel = "noopener"; return; }
-  if (WA) { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(`Halo, saya tertarik dengan Dashboard Jualan paket ${paket}.`)}`; a.target = "_blank"; a.rel = "noopener"; }
+  if (WA) { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(paket ? `Halo, saya tertarik dengan Dashboard Jualan paket ${paket}.` : "Halo, saya tertarik dengan Dashboard Jualan. Boleh minta info lebih lanjut?")}`; a.target = "_blank"; a.rel = "noopener"; }
 });
 if (!WA) document.getElementById("waNote").hidden = false;
 </script>
