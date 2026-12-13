@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Jualan — Maep Digital</title>
+<meta name="description" content="Dashboard penjualan untuk UMKM: catat pesanan, pantau omzet dan target, stok produk, data pelanggan, invoice/kuitansi/struk PDF, dan laporan Excel. Bisa di HP dan laptop, tanpa langganan.">
+<meta property="og:title" content="Dashboard Jualan untuk UMKM">
+<meta property="og:description" content="Catat pesanan, pantau omzet, cetak invoice, ekspor Excel. Pakai logo dan warna tokomu sendiri.">
+<meta property="og:image" content="https://maepdigital.my.id/img/og.jpg">
+<meta property="og:url" content="https://maepdigital.my.id/">
+<link rel="canonical" href="https://maepdigital.my.id/">
+<meta name="theme-color" content="#eef0f7">
+<style>
+:root{--bg:#eef0f7;--ink:#141622;--mute:#5d6275;--line:rgba(20,22,40,.1);--glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.8);
+  --acc:linear-gradient(180deg,#454b66 0%,#1b1e2c 55%,#11131d 100%);--hl:#ea580c;--r:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.65}
+.bg .a{width:520px;height:520px;background:#f9a8d4;left:-140px;top:-120px}
+.bg .b{width:560px;height:560px;background:#93c5fd;right:-160px;top:120px}
+.bg .c{width:480px;height:480px;background:#fdba74;left:30%;bottom:-220px;opacity:.45}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--glass-b);border-radius:var(--r);box-shadow:0 20px 50px -24px rgba(30,35,80,.35),inset 0 1px 0 #fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--glass-b);background:rgba(255,255,255,.75);box-shadow:0 8px 20px -10px rgba(30,35,80,.4),inset 0 1px 0 #fff;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:var(--acc);color:#fff;border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.18),0 10px 24px -10px rgba(20,25,60,.6)}
+.btn.hl{background:linear-gradient(180deg,#fb9a4e 0%,#ea580c 55%,#9a3412 100%);color:#fff;border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(154,52,18,.7)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo b{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:15px}
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px}
+.top nav a:hover{background:rgba(255,255,255,.6)}
+@media(max-width:700px){.top nav a.hide-m{display:none}}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:40px 0 30px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ea580c,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:var(--mute);margin:0 0 24px;max-width:34em}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-shot{position:relative}
+.hero-shot .main{border-radius:20px;overflow:hidden;padding:8px}
+.hero-shot .main img{border-radius:14px}
+.hero-shot .phone{position:absolute;right:-14px;bottom:-46px;width:24%;padding:6px;border-radius:26px}
+.hero-shot .phone img{border-radius:20px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--mute);font-size:14.5px}
+.checks li::before{content:"✓ ";color:#16a34a;font-weight:700}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-shot{margin:0 10px 50px}}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.015em;line-height:1.15;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 30px;max-width:40em;font-size:17px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.feat{padding:22px}
+.feat .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(30,35,80,.4);margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--mute);font-size:14.5px}
+.show{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:46px}
+.show.rev .txt{order:2}
+.show .shot{padding:8px;border-radius:20px}
+.show .shot img{border-radius:14px}
+.show h3{font-size:24px;margin:0 0 10px;letter-spacing:-.01em}
+.show p{color:var(--mute);margin:0 0 12px}
+.show ul{margin:0;padding-left:20px;color:var(--mute)}
+@media(max-width:860px){.show{grid-template-columns:1fr}.show.rev .txt{order:0}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips span{padding:9px 16px;border-radius:999px;font-weight:500;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{padding:24px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--mute);font-size:15px}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:20px;justify-content:center}
+@media(max-width:760px){.prices{grid-template-columns:1fr}}
+.price{padding:28px;display:flex;flex-direction:column;position:relative}
+.price.best{border:2px solid #fb9a4e}
+.price .tag{position:absolute;top:-13px;left:28px;background:linear-gradient(180deg,#fb9a4e,#ea580c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
+.price h3{margin:0;font-size:20px}
+.price .amt{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:8px 0 0}
+.price .amt small{font-size:15px;font-weight:500;color:var(--mute)}
+.price .desc{color:var(--mute);margin:4px 0 18px;font-size:15px}
+.price ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px;font-size:15px}
+.price li::before{content:"✓";color:#16a34a;font-weight:700;margin-right:9px}
+.price .btn{margin-top:auto}
+.note{font-size:13.5px;color:var(--mute);text-align:center;margin-top:18px}
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq details{padding:18px 22px;border-radius:20px}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--mute)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--mute)}
+.final{padding:44px 28px;text-align:center}
+.final .cta{justify-content:center}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><b>M</b>Maep Digital</div>
+    <nav aria-label="Navigasi">
+      <a href="#fitur" class="hide-m">Fitur</a>
+      <a href="#harga" class="hide-m">Harga</a>
+      <a href="#faq" class="hide-m">FAQ</a>
+      <a class="btn dark" href="demo/" style="padding:9px 18px">Coba demo</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="pill glass"><span class="dot"></span>Untuk UMKM, toko online &amp; offline</span>
+      <h1>Semua penjualanmu, <em>rapi dalam satu dashboard</em></h1>
+      <p class="lead">Catat pesanan, pantau omzet dan target bulanan, cek stok, lalu kirim invoice ke pelanggan dalam hitungan detik. Bisa di HP dan laptop, tanpa biaya langganan.</p>
+      <div class="cta">
+        <a class="btn hl" href="demo/">Coba demo gratis →</a>
+        <a class="btn" href="#harga">Lihat harga</a>
+      </div>
+      <ul class="checks"><li>Tanpa install aplikasi</li><li>Pakai logo &amp; warna tokomu</li><li>Laporan Excel sekali klik</li></ul>
+    </div>
+    <div class="hero-shot">
+      <div class="main glass"><img src="img/dash.jpg" alt="Tampilan dashboard: omzet, jumlah pesanan, capaian target, dan grafik omzet per bulan" width="1600" height="1012"></div>
+      <div class="phone glass"><img src="img/mob.jpg" alt="Tampilan dashboard di HP" width="600" height="1022" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<section id="fitur">
+  <div class="wrap">
+    <div class="center"><h2>Semua yang dibutuhkan toko kecil</h2><p class="sub">Tidak perlu belajar software akuntansi. Buka, catat, selesai.</p></div>
+    <div class="grid">
+      <div class="feat glass"><div class="ic">📊</div><h3>Omzet &amp; target</h3><p>Omzet, jumlah pesanan, dan rata-rata belanja per bulan, lengkap dengan perbandingan bulan lalu.</p></div>
+      <div class="feat glass"><div class="ic">🧾</div><h3>Invoice, kuitansi, struk</h3><p>Download PDF atau gambar, lalu kirim lewat WhatsApp. Ada logo toko dan terbilang otomatis.</p></div>
+      <div class="feat glass"><div class="ic">📦</div><h3>Stok produk</h3><p>Stok berkurang otomatis setiap ada pesanan. Produk yang hampir habis diberi tanda.</p></div>
+      <div class="feat glass"><div class="ic">👥</div><h3>Data pelanggan</h3><p>Total belanja, jumlah pesanan, dan tanggal terakhir beli tiap pelanggan.</p></div>
+      <div class="feat glass"><div class="ic">📗</div><h3>Laporan Excel</h3><p>File .xlsx rapi: ringkasan per bulan, daftar pesanan, dan rincian barang, siap dicetak.</p></div>
+      <div class="feat glass"><div class="ic">🛒</div><h3>Online &amp; toko</h3><p>Pisahkan penjualan online dan offline untuk melihat saluran mana yang paling laku.</p></div>
+      <div class="feat glass"><div class="ic">🎨</div><h3>Logo &amp; warna sendiri</h3><p>Ganti nama toko, unggah logo, dan pilih warna aksen. Langsung terasa milik tokomu.</p></div>
+      <div class="feat glass"><div class="ic">📱</div><h3>HP &amp; laptop</h3><p>Tampilan menyesuaikan layar, ada mode gelap. Bisa dipasang di layar utama HP.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="show">
+      <div class="txt"><h3>Invoice siap kirim dalam 2 klik</h3><p>Pilih pesanan, pilih Invoice, Kuitansi, atau Struk 80 mm, lalu download atau bagikan langsung ke WhatsApp pelanggan.</p>
+        <ul><li>Status Lunas / Belum lunas otomatis</li><li>Jumlah ditulis dengan huruf (terbilang)</li><li>Alamat, rekening, dan catatan toko tersimpan</li></ul></div>
+      <div class="shot glass"><img src="img/inv.jpg" alt="Jendela invoice dengan pratinjau dan tombol Download PDF" width="1400" height="885" loading="lazy"></div>
+    </div>
+    <div class="show rev">
+      <div class="txt"><h3>Catat dan cari pesanan dengan cepat</h3><p>Tambah pesanan, ubah status, cari nama pelanggan, saring per bulan atau saluran, lalu ekspor ke Excel.</p>
+        <ul><li>Pesanan diproses terlihat di menu</li><li>Ekspor mengikuti filter yang dipilih</li><li>Cadangkan dan pulihkan data kapan saja</li></ul></div>
+      <div class="shot glass"><img src="img/orders.jpg" alt="Halaman daftar pesanan dengan filter dan tombol ekspor" width="1400" height="885" loading="lazy"></div>
+    </div>
+    <div class="show">
+      <div class="txt"><h3>Tampil dengan identitas tokomu</h3><p>Masukkan nama toko, unggah logo, dan pilih dari 8 warna aksen. Logo ikut tampil di invoice, kuitansi, dan struk.</p></div>
+      <div class="shot glass"><img src="img/set.jpg" alt="Jendela pengaturan toko: nama, logo, dan warna aksen" width="1400" height="885" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center">
+    <h2>Cocok untuk</h2><p class="sub">Usaha yang mencatat pesanan dan ingin tahu untungnya jalan atau tidak.</p>
+    <div class="chips"><span class="glass">Toko baju &amp; hijab</span><span class="glass">Kue &amp; katering</span><span class="glass">Reseller &amp; dropshipper</span><span class="glass">Skincare &amp; kosmetik</span><span class="glass">Kerajinan &amp; souvenir</span><span class="glass">Toko kelontong</span><span class="glass">Jasa sewa &amp; photobooth</span><span class="glass">Online shop marketplace</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center"><h2>Mulai dalam 3 langkah</h2><p class="sub">Tanpa daftar akun, tanpa server, tanpa biaya bulanan.</p></div>
+    <div class="steps">
+      <div class="step glass"><h3>Buka dashboard</h3><p>Buka file atau alamat web dashboard di browser HP atau laptop.</p></div>
+      <div class="step glass"><h3>Atur toko</h3><p>Isi nama toko, logo, warna, dan daftar produk beserta harga dan stok.</p></div>
+      <div class="step glass"><h3>Catat &amp; pantau</h3><p>Setiap ada pembeli, catat pesanannya. Omzet, stok, dan laporan terupdate otomatis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <div class="center"><h2>Sekali bayar, pakai selamanya</h2><p class="sub">Tidak ada biaya bulanan. Pilih yang paling pas.</p></div>
+    <div class="prices">
+      <div class="price glass">
+        <h3>Template</h3>
+        <div class="amt">Rp99.000 <small>sekali bayar</small></div>
+        <p class="desc">Pasang dan atur sendiri, lengkap dengan panduan.</p>
+        <ul><li>File dashboard lengkap semua fitur</li><li>Panduan PDF bergambar</li><li>Logo, nama &amp; warna toko sendiri</li><li>Bantuan WhatsApp 30 hari</li><li>Lisensi untuk 1 toko</li></ul>
+        <a class="btn dark" data-order="Template (Rp99.000)" href="#kontak">Beli Template</a>
+      </div>
+      <div class="price glass best">
+        <span class="tag">Paling praktis</span>
+        <h3>Pasang &amp; Kustom</h3>
+        <div class="amt">Rp299.000 <small>sekali bayar</small></div>
+        <p class="desc">Kami siapkan semuanya, kamu tinggal pakai.</p>
+        <ul><li>Semua isi paket Template</li><li>Kami pasang logo, warna &amp; produk awal</li><li>Online di alamat web sendiri*</li><li>Sesi panduan pemakaian via video call</li><li>Bantuan WhatsApp 90 hari</li></ul>
+        <a class="btn hl" data-order="Pasang & Kustom (Rp299.000)" href="#kontak">Pesan Pasang &amp; Kustom</a>
+      </div>
+    </div>
+    <p class="note">*Biaya domain (misalnya .my.id atau .biz.id) dibayar terpisah sesuai harga penyedia domain.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="center"><h2>Pertanyaan yang sering ditanyakan</h2></div>
+    <div class="faq">
+      <details class="glass"><summary>Di mana data penjualan saya disimpan?</summary><p>Di browser perangkat yang kamu pakai, bukan di server orang lain. Jadi data tidak dilihat siapa pun selain kamu. Karena itu, lakukan <b>Cadangkan data</b> secara berkala, dan jangan hapus data browser (clear site data) tanpa mencadangkan dulu.</p></details>
+      <details class="glass"><summary>Bisa dipakai di HP dan laptop sekaligus?</summary><p>Bisa dibuka di keduanya, tapi datanya tidak tersinkron otomatis. Pilih satu perangkat utama untuk mencatat, lalu pindahkan data dengan fitur Cadangkan dan Pulihkan kalau perlu.</p></details>
+      <details class="glass"><summary>Perlu internet?</summary><p>Saat pertama dibuka perlu internet. Setelah itu mencatat pesanan, membuat invoice, dan ekspor Excel berjalan di perangkatmu sendiri.</p></details>
+      <details class="glass"><summary>Ada biaya bulanan?</summary><p>Tidak ada. Sekali bayar. Yang mungkin berbayar hanya domain kalau kamu ingin alamat web sendiri (paket Pasang &amp; Kustom).</p></details>
+      <details class="glass"><summary>Bisa dipakai untuk beberapa kasir atau cabang?</summary><p>Versi ini dirancang untuk satu toko dengan satu perangkat pencatat utama. Untuk banyak kasir atau cabang yang datanya tergabung, hubungi kami untuk dibicarakan.</p></details>
+      <details class="glass"><summary>Boleh saya jual ulang?</summary><p>Tidak. Satu pembelian berlaku untuk satu toko. Kalau kamu ingin menjual ke klienmu, hubungi kami untuk lisensi reseller.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="final glass">
+      <h2>Siap merapikan penjualan tokomu?</h2>
+      <p class="sub" style="margin:0 auto 24px">Coba demonya dulu. Kalau cocok, pesan lewat WhatsApp.</p>
+      <div class="cta">
+        <a class="btn" href="demo/">Coba demo</a>
+        <a class="btn hl" id="waMain" data-order="Dashboard Jualan" href="#kontak">Pesan via WhatsApp</a>
+      </div>
+      <p class="note" id="waNote" hidden>Nomor pemesanan sedang disiapkan. Silakan kembali lagi sebentar.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© <span id="yr"></span> Maep Digital · maepdigital.my.id</div></footer>
+
+<script>
+/* ===== Ganti di sini ===== */
+const WA = "";        // nomor WhatsApp penjual, format 62xxxxxxxxxx (tanpa + atau 0 di depan)
+const TOKO_URL = "";  // opsional: link toko produk digital (mis. Lynk.id / Mayar) untuk paket Template
+/* ========================= */
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-order]").forEach(a => {
+  const paket = a.dataset.order;
+  if (TOKO_URL && paket.startsWith("Template")) { a.href = TOKO_URL; a.target = "_blank"; a.rel = "noopener"; return; }
+  if (WA) { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(`Halo, saya tertarik dengan Dashboard Jualan paket ${paket}.`)}`; a.target = "_blank"; a.rel = "noopener"; }
+});
+if (!WA) document.getElementById("waNote").hidden = false;
+</script>
+</body>
+</html>
