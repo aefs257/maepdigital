@@ -106,7 +106,8 @@ h2{font-size:15px;font-weight:600;margin:0;display:flex;align-items:center;gap:8
 .kpi{display:flex;flex-direction:column;min-height:168px}
 .kpi-label{font-weight:500;font-size:13px}
 .kpi-body{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px}
-.kpi-val{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;word-break:break-word}
+.kpi-val{font-size:clamp(19px,1.9vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;min-width:0}
+@media(max-width:700px){.kpi-val{font-size:26px}}
 .delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:2px 7px;border-radius:999px;margin-right:6px}
 .delta.up{background:var(--good-bg);color:var(--good)}
 .delta.down{background:var(--bad-bg);color:var(--bad)}
