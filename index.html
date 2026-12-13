@@ -84,7 +84,12 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.015em;line-height:1.15;marg
 .price.best{border:2px solid #fb9a4e}
 .price .tag{position:absolute;top:-13px;left:28px;background:linear-gradient(180deg,#fb9a4e,#ea580c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
 .price h3{margin:0;font-size:20px}
-.promo{display:flex;align-items:center;gap:8px;margin:10px 0 -2px;flex-wrap:wrap}
+.promo{display:flex;align-items:center;gap:16px;margin:10px 0 -2px;flex-wrap:wrap;min-height:28px}
+.old{position:relative;text-decoration:none;color:var(--mute);font-weight:700;font-size:18px;display:inline-block;white-space:nowrap}
+.old::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;margin-top:-1px;background:#ef4444;border-radius:2px;transform:rotate(-3deg)}
+.fly{position:absolute;z-index:3;margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;transform-origin:left top;pointer-events:none;color:var(--ink)}
+.fly .ln{position:absolute;left:-4px;right:-4px;top:50%;height:4px;margin-top:-2px;background:#ef4444;border-radius:3px;transform-origin:left center;transform:rotate(-3deg) scaleX(0)}
+.newp{display:inline-block}
 .off{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#f87171,#dc2626);box-shadow:0 6px 14px -6px rgba(220,38,38,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:pop 1.6s ease-in-out infinite}
 .until{font-size:13px;color:var(--mute);font-weight:500}
 @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -215,32 +220,32 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
 
 <section id="harga">
   <div class="wrap">
-    <div class="center"><h2>Sekali bayar, pakai selamanya</h2><p class="sub">Tidak ada biaya bulanan. Pilih yang paling pas.</p><div class="promo-bar glass" data-promo>🎉 Harga promo peluncuran berlaku sampai <b>31 Desember 2026</b><span class="until" id="sisa"></span></div></div>
+    <div class="center"><h2>Sekali bayar, pakai selamanya</h2><p class="sub">Tidak ada biaya bulanan. Pilih yang paling pas.</p><div class="promo-bar glass" data-promo>🎉 Promo peluncuran: <b>diskon 50%</b> sampai <b>31 Desember 2026</b><span class="until" id="sisa"></span></div></div>
     <div class="prices">
       <div class="price glass">
         <h3>Template</h3>
-        <div class="promo" data-promo><span class="off">Promo peluncuran</span><span class="until">s.d. 31 Des</span></div>
-        <div class="amt">Rp79.000 <small>sekali bayar</small></div>
+        <div class="promo" data-promo><s class="old" aria-label="Harga normal Rp158.000">Rp158.000</s><span class="off">Diskon 50%</span></div>
+        <div class="amt"><span class="newp" data-normal="Rp158.000">Rp79.000</span> <small>sekali bayar</small></div>
         <p class="desc">Pasang dan atur sendiri, lengkap dengan panduan.</p>
         <ul><li>File dashboard lengkap semua fitur</li><li>Pembuat website toko (pasang sendiri)</li><li>Panduan PDF bergambar</li><li>Logo, nama &amp; warna toko sendiri</li><li>Bantuan WhatsApp 30 hari</li></ul>
-        <a class="btn dark" data-order="paket Template (Rp79.000, promo peluncuran)" href="#kontak">Beli Template</a>
+        <a class="btn dark" data-order="paket Template (Rp79.000, diskon 50% promo peluncuran)" href="#kontak">Beli Template</a>
       </div>
       <div class="price glass">
         <h3>Pasang Dashboard</h3>
-        <div class="promo" data-promo><span class="off">Promo peluncuran</span><span class="until">s.d. 31 Des</span></div>
-        <div class="amt">Rp279.000 <small>sekali bayar</small></div>
+        <div class="promo" data-promo><s class="old" aria-label="Harga normal Rp558.000">Rp558.000</s><span class="off">Diskon 50%</span></div>
+        <div class="amt"><span class="newp" data-normal="Rp558.000">Rp279.000</span> <small>sekali bayar</small></div>
         <p class="desc">Dashboard pribadi kami siapkan, tinggal pakai.</p>
         <ul><li>Semua isi paket Template</li><li>Kami pasang logo, warna &amp; produk awal</li><li>Dashboard online di alamat web sendiri*</li><li>Sesi panduan via video call</li><li>Bantuan WhatsApp 90 hari</li></ul>
-        <a class="btn dark" data-order="paket Pasang Dashboard (Rp279.000, promo peluncuran)" href="#kontak">Pesan Pasang Dashboard</a>
+        <a class="btn dark" data-order="paket Pasang Dashboard (Rp279.000, diskon 50% promo peluncuran)" href="#kontak">Pesan Pasang Dashboard</a>
       </div>
       <div class="price glass best">
         <span class="tag">Paling lengkap</span>
         <h3>Paket Jadi</h3>
-        <div class="promo" data-promo><span class="off">Promo peluncuran</span><span class="until">s.d. 31 Des</span></div>
-        <div class="amt">Rp479.000 <small>sekali bayar</small></div>
+        <div class="promo" data-promo><s class="old" aria-label="Harga normal Rp958.000">Rp958.000</s><span class="off">Diskon 50%</span></div>
+        <div class="amt"><span class="newp" data-normal="Rp958.000">Rp479.000</span> <small>sekali bayar</small></div>
         <p class="desc">Dashboard pribadi + website toko, semua kami siapkan.</p>
         <ul><li>Semua isi Pasang Dashboard</li><li><b>Website toko online</b> di domain sendiri*</li><li>Kami input hingga 30 produk + foto</li><li>Pesanan website langsung ke WhatsApp</li><li>1x update website gratis dalam 30 hari</li></ul>
-        <a class="btn hl" data-order="Paket Jadi (Rp479.000, promo peluncuran)" href="#kontak">Pesan Paket Jadi</a>
+        <a class="btn hl" data-order="Paket Jadi (Rp479.000, diskon 50% promo peluncuran)" href="#kontak">Pesan Paket Jadi</a>
       </div>
     </div>
     <p class="note">*Biaya domain (misalnya .my.id atau .biz.id, mulai belasan ribu per tahun) dibayar terpisah sesuai harga penyedia domain.</p>
@@ -293,8 +298,47 @@ if (!WA) document.getElementById("waNote").hidden = false;
 /* Promo peluncuran: label hilang otomatis setelah 31 Desember 2026 (WIB) */
 const PROMO_END = new Date("2027-01-01T00:00:00+07:00");
 const left = Math.ceil((PROMO_END - Date.now()) / 864e5);
-if (left <= 0) document.querySelectorAll("[data-promo]").forEach(el => el.remove());
-else document.getElementById("sisa").textContent = left <= 31 ? `· sisa ${left} hari` : "";
+if (left <= 0) {
+  /* Promo selesai: harga kembali ke harga normal */
+  document.querySelectorAll(".newp").forEach(el => { const card = el.closest(".price"), a = card.querySelector("[data-order]");
+    el.textContent = el.dataset.normal;
+    if (a) { const t = a.href.includes("wa.me") ? decodeURIComponent(a.href.split("text=")[1] || "") : "";
+      if (t) a.href = a.href.split("text=")[0] + "text=" + encodeURIComponent(t.replace(/\(Rp[\d.]+, [^)]*\)/, `(${el.dataset.normal})`)); } });
+  document.querySelectorAll("[data-promo]").forEach(el => el.remove());
+} else {
+  document.getElementById("sisa").textContent = left <= 31 ? `· sisa ${left} hari` : "";
+  /* Animasi harga: harga normal muncul besar, dicoret, mengecil naik ke atas, lalu harga promo & "Diskon 50%" muncul */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const playPrice = card => {
+    const newp = card.querySelector(".newp"), old = card.querySelector(".old"), off = card.querySelector(".off");
+    if (!newp || !old || !off || !newp.animate) return;
+    newp.textContent = newp.dataset.promo; newp.style.opacity = 0;
+    const cr = card.getBoundingClientRect(), nr = newp.getBoundingClientRect(), or = old.getBoundingClientRect();
+    const fly = document.createElement("div"); fly.className = "fly"; fly.setAttribute("aria-hidden", "true");
+    fly.innerHTML = `${old.textContent}<span class="ln"></span>`;
+    fly.style.left = (nr.left - cr.left) + "px"; fly.style.top = (nr.top - cr.top) + "px"; fly.style.lineHeight = getComputedStyle(newp).lineHeight;
+    card.append(fly);
+    const k = parseFloat(getComputedStyle(old).fontSize) / parseFloat(getComputedStyle(fly).fontSize);
+    const fh = fly.getBoundingClientRect().height;
+    const dx = or.left - nr.left, dy = (or.top + or.height/2) - (nr.top + fh*k/2);
+    const ink = getComputedStyle(newp).color, mute = getComputedStyle(old).color;
+    const E = "cubic-bezier(.2,.8,.2,1)";
+    fly.animate([{opacity:0, transform:"translateY(10px)"}, {opacity:1, transform:"none"}], {duration:350, easing:"ease-out", fill:"both"});
+    fly.querySelector(".ln").animate([{transform:"rotate(-3deg) scaleX(0)"}, {transform:"rotate(-3deg) scaleX(1)"}], {duration:450, delay:650, easing:"ease-out", fill:"both"});
+    const mv = fly.animate([{transform:"translate(0,0) scale(1)", color:ink}, {transform:`translate(${dx}px,${dy}px) scale(${k})`, color:mute}], {duration:700, delay:1350, easing:E, fill:"both"});
+    newp.animate([{opacity:0, transform:"translateY(18px)"}, {opacity:1, transform:"none"}], {duration:500, delay:1800, easing:"ease-out", fill:"both"});
+    const ob = off.animate([{opacity:0, transform:"scale(.3)"}, {opacity:1, transform:"scale(1.2)", offset:.6}, {opacity:1, transform:"scale(1)"}], {duration:550, delay:2050, easing:"ease-out", fill:"both"});
+    mv.finished.then(() => { old.style.visibility = ""; fly.remove(); });
+    ob.finished.then(() => { newp.style.opacity = ""; off.style.opacity = ""; newp.getAnimations().forEach(a => a.cancel()); ob.cancel(); });
+  };
+  if (!reduce && "IntersectionObserver" in window && document.body.animate) {
+    /* keadaan awal: harga normal tampil di posisi harga utama */
+    document.querySelectorAll(".price").forEach(card => { const newp = card.querySelector(".newp"), old = card.querySelector(".old"), off = card.querySelector(".off");
+      if (!newp || !old || !off) return; newp.dataset.promo = newp.textContent; newp.textContent = newp.dataset.normal; old.style.visibility = "hidden"; off.style.opacity = 0; });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); playPrice(e.target); } }), {threshold: .35});
+    document.querySelectorAll(".price").forEach(c => io.observe(c));
+  }
+}
 </script>
 </body>
 </html>
