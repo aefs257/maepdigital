@@ -55,6 +55,15 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 section{padding:56px 0}
 h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.015em;line-height:1.15;margin:0 0 10px}
 .sub{color:var(--mute);margin:0 0 30px;max-width:40em;font-size:17px}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.demo-card{padding:12px 12px 22px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s}
+.demo-card:hover{transform:translateY(-4px)}
+.demo-card img{border-radius:14px;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.demo-card .tag{display:inline-block;margin:16px 10px 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#ea580c}
+.demo-card h3{margin:0 10px 6px;font-size:21px}
+.demo-card p{margin:0 10px 16px;color:var(--mute)}
+.demo-card .btn{margin:auto 10px 0;align-self:flex-start}
+@media(max-width:760px){.demos{grid-template-columns:1fr}}
 .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -123,10 +132,11 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
     <div class="logo"><b>M</b>Maep Digital</div>
     <nav aria-label="Navigasi">
       <a href="#fitur" class="hide-m">Fitur</a>
+      <a href="#demo" class="hide-m">Demo</a>
       <a href="#website" class="hide-m">Website toko</a>
       <a href="#harga" class="hide-m">Harga</a>
       <a href="#faq" class="hide-m">FAQ</a>
-      <a class="btn dark" href="demo/" style="padding:9px 18px">Coba demo</a>
+      <a class="btn dark" href="#demo" style="padding:9px 18px">Coba demo</a>
     </nav>
   </header>
 
@@ -136,8 +146,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
       <h1>Semua penjualanmu, <em>rapi dalam satu dashboard</em></h1>
       <p class="lead">Catat pesanan, pantau omzet dan target bulanan, cek stok, lalu kirim invoice ke pelanggan dalam hitungan detik. Bisa di HP dan laptop, tanpa biaya langganan.</p>
       <div class="cta">
-        <a class="btn hl" href="demo/">Coba demo gratis →</a>
-        <a class="btn" href="#harga">Lihat harga</a>
+        <a class="btn hl" href="demo/">Coba demo dashboard →</a>
+        <a class="btn" href="toko/">Lihat contoh website toko</a>
       </div>
       <ul class="checks"><li>Tanpa install aplikasi</li><li>Pakai logo &amp; warna tokomu</li><li>Plus website toko sendiri</li></ul>
     </div>
@@ -218,6 +228,28 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
   </div>
 </section>
 
+<section id="demo">
+  <div class="wrap">
+    <div class="center"><h2>Coba dulu, gratis</h2><p class="sub">Dua demo yang bisa langsung kamu coba di HP atau laptop, tanpa daftar.</p></div>
+    <div class="demos">
+      <a class="demo-card glass" href="demo/">
+        <img src="img/dash.jpg" alt="Demo dashboard jualan" width="1600" height="1012" loading="lazy">
+        <span class="tag">Demo 1 · Dashboard</span>
+        <h3>Dashboard jualan</h3>
+        <p>Catat pesanan, lihat omzet dan target, cek stok, lalu buat invoice dan ekspor Excel. Data contoh kembali seperti semula setiap dibuka.</p>
+        <span class="btn dark">Coba dashboard →</span>
+      </a>
+      <a class="demo-card glass" href="toko/">
+        <img src="img/toko.jpg" alt="Demo website toko" width="1400" height="875" loading="lazy">
+        <span class="tag">Demo 2 · Website toko</span>
+        <h3>Website toko (Paket Jadi)</h3>
+        <p>Contoh website katalog untuk pembeli: pilih produk, masukkan keranjang, lalu pesan lewat WhatsApp. Dibuat langsung dari daftar produk di dashboard.</p>
+        <span class="btn dark">Lihat website toko →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="harga">
   <div class="wrap">
     <div class="center"><h2>Sekali bayar, pakai selamanya</h2><p class="sub">Tidak ada biaya bulanan. Pilih yang paling pas.</p><div class="promo-bar glass" data-promo>🎉 Promo peluncuran: <b>diskon 50%</b> sampai <b>31 Desember 2026</b><span class="until" id="sisa"></span></div></div>
@@ -243,7 +275,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
         <h3>Paket Jadi</h3>
         <div class="promo" data-promo><s class="old" aria-label="Harga normal Rp958.000">Rp958.000</s><span class="off">Diskon 50%</span></div>
         <div class="amt"><span class="newp" data-normal="Rp958.000">Rp479.000</span> <small>sekali bayar</small></div>
-        <p class="desc">Dashboard pribadi + website toko, semua kami siapkan.</p>
+        <p class="desc">Dashboard pribadi + website toko, semua kami siapkan. <a href="toko/" style="color:#ea580c;font-weight:600">Lihat contoh website →</a></p>
         <ul><li>Semua isi Pasang Dashboard</li><li><b>Website toko online</b> di domain sendiri*</li><li>Kami input hingga 30 produk + foto</li><li>Pesanan website langsung ke WhatsApp</li><li>1x update website gratis dalam 30 hari</li></ul>
         <a class="btn hl" data-order="Paket Jadi (Rp479.000, diskon 50% promo peluncuran)" href="#kontak">Pesan Paket Jadi</a>
       </div>
@@ -271,9 +303,9 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
   <div class="wrap">
     <div class="final glass">
       <h2>Siap merapikan penjualan tokomu?</h2>
-      <p class="sub" style="margin:0 auto 24px">Coba demonya dulu. Kalau cocok, pesan lewat WhatsApp.</p>
+      <p class="sub" style="margin:0 auto 24px">Coba demo dashboard dan website tokonya dulu. Kalau cocok, pesan lewat WhatsApp.</p>
       <div class="cta">
-        <a class="btn" href="demo/">Coba demo</a>
+        <a class="btn" href="#demo">Coba demo</a>
         <a class="btn hl" id="waMain" data-order="" href="#kontak">Pesan via WhatsApp</a>
       </div>
       <p class="note" id="waNote" hidden>Nomor pemesanan sedang disiapkan. Silakan kembali lagi sebentar.</p>
