@@ -84,6 +84,13 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.015em;line-height:1.15;marg
 .price.best{border:2px solid #fb9a4e}
 .price .tag{position:absolute;top:-13px;left:28px;background:linear-gradient(180deg,#fb9a4e,#ea580c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
 .price h3{margin:0;font-size:20px}
+.old{display:flex;align-items:center;gap:10px;margin:10px 0 -2px;flex-wrap:wrap}
+.old s{position:relative;text-decoration:none;color:var(--mute);font-weight:600;font-size:18px;padding:0 2px}
+.old s::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;margin-top:-1px;border-radius:2px;background:#ef4444;transform-origin:left center;animation:strike 3.2s ease-in-out infinite}
+@keyframes strike{0%{transform:rotate(-3deg) scaleX(0);opacity:1}28%{transform:rotate(-3deg) scaleX(1);opacity:1}86%{transform:rotate(-3deg) scaleX(1);opacity:1}100%{transform:rotate(-3deg) scaleX(1);opacity:0}}
+.off{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#f87171,#dc2626);box-shadow:0 6px 14px -6px rgba(220,38,38,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:pop 1.6s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.old s::after{animation:none;transform:rotate(-3deg)}.off{animation:none}}
 .price .amt{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:8px 0 0}
 .price .amt small{display:block;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:-4px}
 .price .desc{color:var(--mute);margin:4px 0 18px;font-size:15px}
@@ -212,25 +219,28 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
     <div class="prices">
       <div class="price glass">
         <h3>Template</h3>
-        <div class="amt">Rp99.000 <small>sekali bayar</small></div>
+        <div class="old"><s aria-label="Harga normal Rp158.000">Rp158.000</s><span class="off">Diskon 50%</span></div>
+        <div class="amt">Rp79.000 <small>sekali bayar</small></div>
         <p class="desc">Pasang dan atur sendiri, lengkap dengan panduan.</p>
         <ul><li>File dashboard lengkap semua fitur</li><li>Pembuat website toko (pasang sendiri)</li><li>Panduan PDF bergambar</li><li>Logo, nama &amp; warna toko sendiri</li><li>Bantuan WhatsApp 30 hari</li></ul>
-        <a class="btn dark" data-order="paket Template (Rp99.000)" href="#kontak">Beli Template</a>
+        <a class="btn dark" data-order="paket Template (Rp79.000, diskon 50%)" href="#kontak">Beli Template</a>
       </div>
       <div class="price glass">
         <h3>Pasang Dashboard</h3>
-        <div class="amt">Rp299.000 <small>sekali bayar</small></div>
+        <div class="old"><s aria-label="Harga normal Rp558.000">Rp558.000</s><span class="off">Diskon 50%</span></div>
+        <div class="amt">Rp279.000 <small>sekali bayar</small></div>
         <p class="desc">Dashboard pribadi kami siapkan, tinggal pakai.</p>
         <ul><li>Semua isi paket Template</li><li>Kami pasang logo, warna &amp; produk awal</li><li>Dashboard online di alamat web sendiri*</li><li>Sesi panduan via video call</li><li>Bantuan WhatsApp 90 hari</li></ul>
-        <a class="btn dark" data-order="paket Pasang Dashboard (Rp299.000)" href="#kontak">Pesan Pasang Dashboard</a>
+        <a class="btn dark" data-order="paket Pasang Dashboard (Rp279.000, diskon 50%)" href="#kontak">Pesan Pasang Dashboard</a>
       </div>
       <div class="price glass best">
         <span class="tag">Paling lengkap</span>
         <h3>Paket Jadi</h3>
-        <div class="amt">Rp499.000 <small>sekali bayar</small></div>
+        <div class="old"><s aria-label="Harga normal Rp958.000">Rp958.000</s><span class="off">Diskon 50%</span></div>
+        <div class="amt">Rp479.000 <small>sekali bayar</small></div>
         <p class="desc">Dashboard pribadi + website toko, semua kami siapkan.</p>
         <ul><li>Semua isi Pasang Dashboard</li><li><b>Website toko online</b> di domain sendiri*</li><li>Kami input hingga 30 produk + foto</li><li>Pesanan website langsung ke WhatsApp</li><li>1x update website gratis dalam 30 hari</li></ul>
-        <a class="btn hl" data-order="Paket Jadi (Rp499.000)" href="#kontak">Pesan Paket Jadi</a>
+        <a class="btn hl" data-order="Paket Jadi (Rp479.000, diskon 50%)" href="#kontak">Pesan Paket Jadi</a>
       </div>
     </div>
     <p class="note">*Biaya domain (misalnya .my.id atau .biz.id, mulai belasan ribu per tahun) dibayar terpisah sesuai harga penyedia domain.</p>
