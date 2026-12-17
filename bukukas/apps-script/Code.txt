@@ -181,7 +181,9 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (!p.key) return HtmlService.createHtmlOutput('<p style="font-family:sans-serif">Apps Script Buku Kas aktif. Salin URL ini ke web Buku Kas.</p>');
   if (!keyOk_(p.key)) return json_({ ok: false, error: 'Kunci salah' });
-  try { return json_({ ok: true, data: handle_(p.action || 'all', {}) }); }
+  let b = {};
+  try { b = JSON.parse(p.p || '{}'); } catch (x) {}
+  try { return json_({ ok: true, data: handle_(p.action || 'all', b) }); }
   catch (err) { return json_({ ok: false, error: String(err.message || err) }); }
 }
 

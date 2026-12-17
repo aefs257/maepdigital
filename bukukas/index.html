@@ -372,6 +372,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <label class="full2">Kunci web<input id="skey" autocomplete="off" placeholder="dari Log eksekusi fungsi setup"></label>
   <p class="full2 pvnote" id="serr" style="color:#ff8f8f"></p>
  </div>
+ <div id="shp" hidden style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);text-align:center">
+  <b style="font-weight:600">Sambungkan HP / perangkat lain</b>
+  <p class="pvnote" style="margin:4px 0 10px">Pindai kode ini dengan kamera HP, atau kirim link-nya ke HP Anda. Jangan bagikan ke orang lain.</p>
+  <div id="sqr" style="display:inline-block;background:#fff;padding:10px;border-radius:16px;line-height:0"></div><br>
+  <button class="ghost" id="slink" style="margin-top:10px">Salin link sambungan</button>
+ </div>
  <div class="drow" style="flex-wrap:wrap"><button class="ghost" id="sputus" hidden>Putuskan</button><button class="ghost" id="scoba">Coba dulu tanpa sambungan</button><button class="pri" id="ssimpan">Sambungkan</button></div>
 </dialog>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Urungkan</button></div>
@@ -588,7 +594,7 @@ let cfg=null,waktuMuat=0,sheetErr=null,antre=Promise.resolve();
 try{cfg=JSON.parse(localStorage.getItem(CFG)||'null')}catch(e){}
 
 async function api(action,body,c){c=c||cfg;if(!c)throw new Error('Belum tersambung');
- const res=action==='all'?await fetch(c.url+'?action=all&key='+encodeURIComponent(c.key)+'&t='+Date.now()):await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,action,key:c.key})});
+ const res=await fetch(c.url+'?action='+encodeURIComponent(action)+'&key='+encodeURIComponent(c.key)+(action!=='all'&&body?'&p='+encodeURIComponent(JSON.stringify(body)):'')+'&t='+Date.now());
  if(!res.ok)throw new Error('Server menjawab '+res.status);
  let j;try{j=await res.json()}catch(e){throw new Error('Jawaban bukan data. Periksa URL Apps Script (harus berakhiran /exec) dan akses "Siapa saja".')}
  if(!j.ok)throw new Error(j.error||'Gagal');return j.data}
@@ -615,7 +621,10 @@ function setSync(){const t=$('synct'),b=$('syncb');
 $('syncb').onclick=async()=>{if(mode!=='sheet'){bukaSambung();return}const b=$('syncb');b.disabled=true;try{await muat();toast('Data diperbarui')}catch(e){toast('Gagal: '+e.message)}finally{b.disabled=false}};
 
 /* layar sambungkan */
-function bukaSambung(){$('surl').value=cfg?cfg.url:'';$('skey').value=cfg?cfg.key:'';$('sputus').hidden=!cfg;$('serr').textContent='';$('sdlg').showModal()}
+function linkHP(){return location.origin+location.pathname+'#sambung='+btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function gambarQR(){const box=$('sqr');box.innerHTML='';if(!cfg)return;const go=()=>{try{const q=qrcode(0,'M');q.addData(linkHP());q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0})}catch(e){box.textContent=''}};if(window.qrcode)go();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=go;document.head.appendChild(sc)}}
+$('slink').onclick=()=>{navigator.clipboard.writeText(linkHP()).then(()=>toast('Link disalin. Kirim ke HP Anda sendiri.')).catch(()=>toast('Gagal menyalin'))};
+function bukaSambung(){$('surl').value=cfg?cfg.url:'';$('skey').value=cfg?cfg.key:'';$('sputus').hidden=!cfg;$('shp').hidden=!cfg;$('serr').textContent='';if(cfg)gambarQR();$('scoba').textContent=cfg?'Tutup':'Coba dulu tanpa sambungan';$('sdlg').showModal()}
 $('atur').onclick=bukaSambung;
 $('scoba').onclick=()=>{$('sdlg').close();if(!cfg&&mode!=='local')mulaiLokal()};
 $('sputus').onclick=()=>{try{localStorage.removeItem(CFG)}catch(e){}cfg=null;$('sdlg').close();mulaiLokal();toast('Sambungan diputus. Sekarang mode coba.')};
@@ -623,13 +632,14 @@ $('ssimpan').onclick=async()=>{const url=$('surl').value.trim(),key=$('skey').va
  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec$/.test(url)){$('serr').textContent='URL harus alamat aplikasi web Apps Script yang berakhiran /exec.';$('surl').focus();return}
  if(!key){$('serr').textContent='Isi kunci web dari Log Apps Script.';$('skey').focus();return}
  const b=$('ssimpan');b.disabled=true;b.textContent='Mencoba…';$('serr').textContent='';
- try{const d=await api('all',{}, {url,key});cfg={url,key};try{localStorage.setItem(CFG,JSON.stringify(cfg))}catch(e){}mode='sheet';terima(d);$('sdlg').close();toast('Tersambung ke Google Sheet')}
+ try{const d=await api('all',{}, {url,key});cfg={url,key};try{localStorage.setItem(CFG,JSON.stringify(cfg))}catch(e){}mode='sheet';terima(d);$('shp').hidden=false;$('sputus').hidden=false;gambarQR();$('serr').textContent='';$('scoba').textContent='Tutup';toast('Tersambung ke Google Sheet')}
  catch(e){$('serr').textContent='Belum bisa tersambung: '+e.message}
  finally{b.disabled=false;b.textContent='Sambungkan'}};
 
 function mulaiLokal(){mode='local';const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
  rows=(rd(LK.tx)||[]).map(cleanT);rek=(rd(LK.rekening)||[{nama:'Tunai',saldo:0,per:ymd(new Date())}]).map(cleanR);aset=(rd(LK.aset)||[]).map(cleanA);piu=(rd(LK.piutang)||[]).map(cleanP);tg=(rd(LK.tanggungan)||[]).map(cleanG);
  ['rekening'].forEach(keepLocal);setSync();render()}
+{const h=location.hash.match(/sambung=([\w-]+)/);if(h){try{const c=JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')))));if(c&&c.url&&c.key){cfg={url:String(c.url),key:String(c.key)};try{localStorage.setItem(CFG,JSON.stringify(cfg))}catch(e){}}}catch(e){}history.replaceState(null,'',location.pathname)}}
 render();
 if(cfg){mode='sheet';$('synct').textContent='Memuat dari Google Sheet…';muat().catch(e=>toast('Gagal memuat: '+e.message))}else{mulaiLokal();bukaSambung()}
 setInterval(()=>{if(mode==='sheet'&&document.visibilityState==='visible'&&Date.now()-waktuMuat>55000)muat(true)},60000);
