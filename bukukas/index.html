@@ -368,7 +368,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
  <h2>Sambungkan ke Google Sheet</h2>
  <p class="pvnote" style="margin-bottom:12px">Tempel URL aplikasi web dan kunci dari Apps Script Buku Kas. Belum punya? Ikuti <a href="panduan.html" style="color:var(--fab)">panduan pasang</a> (sekitar 10 menit).</p>
  <div class="preview">
-  <label class="full2">URL Apps Script (berakhiran /exec)<input id="surl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  <label class="full2">URL Apps Script (berakhiran /exec) — atau tempel link sambungan<input id="surl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
   <label class="full2">Kunci web<input id="skey" autocomplete="off" placeholder="dari Log eksekusi fungsi setup"></label>
   <p class="full2 pvnote" id="serr" style="color:#ff8f8f"></p>
  </div>
@@ -628,7 +628,7 @@ function bukaSambung(){$('surl').value=cfg?cfg.url:'';$('skey').value=cfg?cfg.ke
 $('atur').onclick=bukaSambung;
 $('scoba').onclick=()=>{$('sdlg').close();if(!cfg&&mode!=='local')mulaiLokal()};
 $('sputus').onclick=()=>{try{localStorage.removeItem(CFG)}catch(e){}cfg=null;$('sdlg').close();mulaiLokal();toast('Sambungan diputus. Sekarang mode coba.')};
-$('ssimpan').onclick=async()=>{const url=$('surl').value.trim(),key=$('skey').value.trim();
+$('ssimpan').onclick=async()=>{{const h=$('surl').value.match(/sambung=([\w-]+)/);if(h){try{const c=JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')))));$('surl').value=c.url;$('skey').value=c.key}catch(e){}}}const url=$('surl').value.trim(),key=$('skey').value.trim();
  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec$/.test(url)){$('serr').textContent='URL harus alamat aplikasi web Apps Script yang berakhiran /exec.';$('surl').focus();return}
  if(!key){$('serr').textContent='Isi kunci web dari Log Apps Script.';$('skey').focus();return}
  const b=$('ssimpan');b.disabled=true;b.textContent='Mencoba…';$('serr').textContent='';
