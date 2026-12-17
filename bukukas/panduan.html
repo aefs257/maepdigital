@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan pasang Buku Kas</title>
+<meta name="theme-color" content="#0b0c12">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3f3f4;--mute:#9a9ca4;--fab:#a8c3ff;--green:#4ade80;--warn:#f0b35a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;background:#07080b}
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}.orbs i{position:absolute;border-radius:50%;filter:blur(70px)}
+.orbs i:nth-child(1){width:380px;height:380px;left:-120px;top:-80px;background:#2747c9;opacity:.5}
+.orbs i:nth-child(2){width:320px;height:320px;right:-120px;top:40%;background:#7b2fd1;opacity:.35}
+.orbs i:nth-child(3){width:320px;height:320px;left:-80px;bottom:-100px;background:#0e8f7a;opacity:.3}
+main{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.15;margin:8px 0 6px}
+h2{font-size:20px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 30px rgba(0,0,0,.3)}
+.no{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:#0b1530;background:radial-gradient(120% 120% at 30% 20%,#dbe6ff,#8fb0ff 60%,#6d93f5)}
+ol,ul{margin:6px 0 0;padding-left:22px}li{margin:4px 0}
+b{font-weight:600}
+code{background:rgba(255,255,255,.1);border-radius:6px;padding:1px 6px;font-size:14px;word-break:break-all}
+.warn{border-color:rgba(240,179,90,.45)}.warn h2{color:var(--warn)}
+.tip{color:var(--mute);font-size:14px;margin:8px 0 0}
+a{color:var(--fab)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;color:#0b1530;background:var(--fab);margin:8px 8px 0 0}
+.btn.g{background:rgba(255,255,255,.12);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}td{border-top:1px solid rgba(255,255,255,.12);padding:8px 6px;vertical-align:top}td:first-child{white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#f3f3f4;color:#0b0c0e;padding:10px 14px;border-radius:14px;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+ <a href="./" class="btn g">‹ Buka Buku Kas</a>
+ <h1>Panduan pasang Buku Kas</h1>
+ <p class="lead">Sekitar 10 menit. Data Anda tersimpan di Google Sheet milik Anda sendiri. Web ini hanya tampilannya, dan bot Telegram mencatat ke sheet yang sama.</p>
+
+ <div class="card">
+  <h2><span class="no">1</span>Siapkan Google Sheet</h2>
+  <ul>
+   <li><b>Sudah punya sheet "Buku Kas"?</b> Pakai yang itu. Tab <b>Transaksi</b> dan <b>Rekening</b> yang sudah ada tetap dipakai.</li>
+   <li><b>Belum punya?</b> Buat Google Sheet baru di <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> dan beri nama "Buku Kas". Tab yang dibutuhkan dibuat otomatis di langkah 3.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h2><span class="no">2</span>Tempel kode Apps Script</h2>
+  <ol>
+   <li>Di Google Sheet, buka menu <b>Ekstensi → Apps Script</b>.</li>
+   <li>Hapus semua isi file <code>Code.gs</code>.</li>
+   <li>Tekan tombol di bawah untuk menyalin kode, tempel ke <code>Code.gs</code>, lalu tekan ikon <b>Simpan</b> 💾.</li>
+  </ol>
+  <button class="btn" id="salin">Salin kode Apps Script</button><a class="btn g" href="apps-script/Code.txt" target="_blank">Lihat kodenya</a>
+ </div>
+
+ <div class="card">
+  <h2><span class="no">3</span>Jalankan <code>setup</code> dan ambil kunci</h2>
+  <ol>
+   <li>Di bilah atas editor, pilih fungsi <b>setup</b>, lalu tekan <b>▶ Jalankan</b>.</li>
+   <li>Muncul permintaan izin: pilih akun Google Anda → <b>Lanjutan / Advanced</b> → <b>Buka Buku Kas (tidak aman)</b> → <b>Izinkan</b>. Peringatan ini muncul karena script dibuat sendiri, bukan dari toko aplikasi Google.</li>
+   <li>Di <b>Log eksekusi</b> di bawah akan muncul <code>KUNCI WEB: ……</code>. Salin kode kunci itu dan simpan.</li>
+  </ol>
+  <p class="tip">Jangan bagikan kunci ini. Siapa pun yang punya URL dan kunci bisa membaca dan menulis buku kas Anda.</p>
+ </div>
+
+ <div class="card">
+  <h2><span class="no">4</span>Terapkan sebagai aplikasi web</h2>
+  <ol>
+   <li>Tekan <b>Terapkan → Deployment baru</b> (kanan atas).</li>
+   <li>Klik ikon roda gigi ⚙ di sebelah "Pilih jenis", lalu pilih <b>Aplikasi web</b>.</li>
+   <li>Isi <b>Jalankan sebagai: Saya</b> dan <b>Yang memiliki akses: Siapa saja</b>.</li>
+   <li>Tekan <b>Terapkan</b>, lalu salin <b>URL aplikasi web</b> (berakhiran <code>/exec</code>).</li>
+  </ol>
+  <p class="tip">"Siapa saja" diperlukan agar web bisa menghubungi script. Data tetap aman karena setiap permintaan harus membawa kunci dari langkah 3.</p>
+ </div>
+
+ <div class="card">
+  <h2><span class="no">5</span>Sambungkan web</h2>
+  <ol>
+   <li>Buka <a href="./">halaman Buku Kas</a>.</li>
+   <li>Di layar <b>Sambungkan ke Google Sheet</b>, tempel URL <code>/exec</code> dan kunci web, lalu tekan <b>Sambungkan</b>.</li>
+   <li>Selesai. Untuk mengubahnya nanti, buka <b>Dompet → Sambungan</b>.</li>
+  </ol>
+  <p class="tip">URL dan kunci hanya tersimpan di browser perangkat itu. Di HP atau laptop lain, tempel sekali lagi.</p>
+ </div>
+
+ <div class="card">
+  <h2><span class="no">6</span>Sambungkan bot Telegram</h2>
+  <ol>
+   <li>Di Telegram, buka <b>@BotFather</b>. Untuk bot yang sudah ada, kirim <code>/mybots</code> → pilih bot → <b>API Token</b>. Untuk bot baru, kirim <code>/newbot</code>. Salin tokennya.</li>
+   <li>Di editor Apps Script, buka <b>Setelan project</b> ⚙ (menu kiri) → bagian <b>Properti skrip</b> → <b>Tambahkan properti skrip</b>. Isi dua properti:
+    <table>
+     <tr><td><code>BOT_TOKEN</code></td><td>token dari BotFather</td></tr>
+     <tr><td><code>WEB_APP_URL</code></td><td>URL <code>/exec</code> dari langkah 4</td></tr>
+    </table>
+   </li>
+   <li>Kembali ke editor, pilih fungsi <b>setupTelegram</b>, lalu tekan <b>▶ Jalankan</b>.</li>
+   <li>Kirim pesan apa saja ke bot Anda. Bot membalas dengan <b>Chat ID</b> Anda.</li>
+   <li>Tambahkan properti skrip <code>ALLOWED_CHAT_ID</code> berisi angka Chat ID itu. Untuk beberapa orang, pisahkan dengan koma.</li>
+   <li>Coba kirim: <code>beli eskrim 5rb dari bca</code></li>
+  </ol>
+  <p class="tip">Perintah bot: <code>/saldo</code> (saldo per rekening), <code>/hariini</code> (transaksi hari ini), <code>/batal</code> (hapus catatan terakhir dari Telegram). Hanya chat yang terdaftar di ALLOWED_CHAT_ID yang dicatat.</p>
+ </div>
+
+ <div class="card warn">
+  <h2>⚠ Kalau bot sudah dipakai di tempat lain</h2>
+  <p style="margin:0">Satu bot Telegram hanya bisa mengirim pesan ke satu tempat. Menjalankan <b>setupTelegram</b> akan memindahkan bot ke Buku Kas ini, dan sambungan lamanya (misalnya ke aplikasi lain) berhenti. Kalau bot lama masih dibutuhkan untuk hal lain, buat bot baru khusus Buku Kas lewat <code>/newbot</code>.</p>
+ </div>
+
+ <div class="card">
+  <h2><span class="no">7</span>Pasang di layar HP</h2>
+  <ul>
+   <li><b>iPhone (Safari):</b> buka halaman Buku Kas → tombol Bagikan → <b>Tambahkan ke Layar Utama</b>.</li>
+   <li><b>Android (Chrome):</b> titik tiga → <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h2>Kalau kode Apps Script diperbarui</h2>
+  <p style="margin:0">Tempel kode baru, lalu buka <b>Terapkan → Kelola deployment</b> → ikon pensil → <b>Versi: Versi baru</b> → <b>Terapkan</b>. URL <code>/exec</code> tetap sama, jadi web dan bot tidak perlu disambungkan ulang.</p>
+ </div>
+
+ <div class="card">
+  <h2>Masalah yang sering muncul</h2>
+  <table>
+   <tr><td><b>"Kunci salah"</b></td><td>Salin lagi kunci dari Log eksekusi <b>setup</b>, tanpa spasi di awal atau akhir.</td></tr>
+   <tr><td><b>"Jawaban bukan data"</b></td><td>URL harus yang berakhiran <code>/exec</code> (bukan <code>/dev</code>), dan akses harus <b>Siapa saja</b>.</td></tr>
+   <tr><td><b>Bot diam saja</b></td><td>Pastikan BOT_TOKEN dan WEB_APP_URL benar, lalu jalankan <b>setupTelegram</b> lagi. Lihat juga menu <b>Eksekusi</b> di Apps Script.</td></tr>
+   <tr><td><b>Data lama tidak muncul</b></td><td>Web membaca tab <b>Transaksi</b>, <b>Rekening</b>, <b>Aset</b>, <b>Piutang</b>, dan <b>Tanggungan</b>. Tanggal harus berformat tanggal, misalnya 17/12/2026.</td></tr>
+  </table>
+ </div>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script>
+document.getElementById('salin').onclick=async()=>{const t=document.getElementById('toast');
+ try{const kode=await (await fetch('apps-script/Code.gs',{cache:'no-store'})).text();await navigator.clipboard.writeText(kode);t.textContent='Kode disalin. Tempel di Code.gs.'}
+ catch(e){t.textContent='Gagal menyalin. Tekan "Lihat kodenya", lalu salin semua.'}
+ t.hidden=false;setTimeout(()=>t.hidden=true,3000)};
+</script>
+</body>
+</html>
