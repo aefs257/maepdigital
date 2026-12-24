@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kelok Senja</title>
+<meta name="description" content="Balap mobil 3D di browser. Tiga jalur, tiga mobil, mabar sampai 5 orang.">
+<meta property="og:title" content="Kelok Senja">
+<meta property="og:description" content="Balap mobil 3D di browser. Mabar sampai 5 orang.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a36'/%3E%3Cpath d='M9 27C9 17 23 17 23 5' stroke='%23fff8ec' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff8ec;--hot:#ff5a36;--night:#24161b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#d98a52;color:var(--ink);font:600 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{display:block}#c{position:fixed;inset:0;width:100%;height:100%}
+button,input{font:inherit;color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<style>
+.pan{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 28px;background:linear-gradient(#24161b00 35%,#24161bd9 82%)}
+.in{width:100%;max-width:400px}
+h1{font-size:clamp(46px,14vw,76px);line-height:.86;margin:0 0 10px;font-style:italic;font-weight:800;text-shadow:0 2px 18px #24161b66}
+h2{font-size:44px;line-height:1;margin:0 0 8px;font-style:italic;font-weight:800}
+p{margin:0 0 14px}
+.b{display:block;width:100%;min-height:52px;border:0;border-radius:6px;background:#fff8ec24;font-size:21px;font-weight:700;margin-top:10px;cursor:pointer;padding:8px 16px}
+.b.p{background:var(--hot);color:#fff}.b:focus-visible,input:focus-visible,#mute:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.b:disabled{opacity:.5}
+label{display:block;font-size:16px}input{width:100%;height:48px;border:0;border-radius:6px;background:#fff8ec;color:var(--night);padding:0 14px;font-size:19px;margin-top:4px;user-select:text;-webkit-user-select:text}
+.row{display:flex;gap:10px;align-items:flex-end}.row>*{flex:1}
+ul{list-style:none;margin:0 0 12px;padding:0}li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #fff8ec33;font-size:20px}li i{width:14px;height:14px;border-radius:50%}li b{margin-left:auto;font-weight:600}
+.chips{display:flex;gap:8px;margin:0 0 10px}.chips button{flex:1;height:44px;border:2px solid #fff8ec55;border-radius:6px;background:#24161b66;font-size:19px;font-weight:700;cursor:pointer}.chips button[aria-pressed=true]{background:#fff8ec;color:var(--night);border-color:#fff8ec}.chips button:focus-visible,#car button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#car{display:flex;gap:10px;align-items:center;margin-bottom:10px}#car>button{flex:none;width:44px;height:64px;border:0;border-radius:6px;background:#fff8ec24;display:grid;place-items:center;cursor:pointer}#car>div{flex:1}#cname{display:block;font-size:25px;line-height:1.1;font-style:italic;font-weight:800}#cinfo{font-size:16px}#st{display:flex;gap:10px;margin-top:3px}#st span{flex:1;font-size:14px}#st i{display:block;width:auto;height:5px;background:#fff8ec33;border-radius:3px;overflow:hidden}#st u{display:block;height:100%;background:#fff8ec;transition:width .25s}
+.r3 .b{padding:8px 4px;font-size:18px}#best{margin:0;font-size:16px}#bl{max-height:42vh;overflow-y:auto;touch-action:pan-y}#bl small{font-size:15px;opacity:.8}
+#bd,#lob,#res{background:linear-gradient(#24161b40,#24161bd9 62%)}
+#code{font-size:54px;line-height:1;font-weight:800;letter-spacing:.08em}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 8px #24161bb0}
+#time{position:absolute;left:18px;top:14px;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+#pos{position:absolute;left:18px;top:48px;font-size:19px}
+#prog{position:absolute;left:18px;right:74px;top:80px;height:4px;background:#fff8ec55;border-radius:2px}
+#prog i{position:absolute;top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #fff}
+#msg{position:absolute;left:12px;right:12px;top:19%;text-align:center;font-size:38px;line-height:1;font-weight:800;font-style:italic}
+#msg small{display:block;font-size:19px;font-weight:600;font-style:normal;margin-top:6px}
+#cnt{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(96px,26vw,150px);font-weight:800;font-style:italic}
+#pts{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:24px;color:#ffe08a;opacity:0;transition:opacity .3s}
+#spd{position:absolute;left:18px;bottom:20px;font-size:74px;line-height:.8;font-weight:800;font-style:italic;font-variant-numeric:tabular-nums}
+#spd small{font-size:20px;font-style:normal;font-weight:600;margin-left:4px}
+#sc{position:absolute;left:92px;bottom:96px;font-size:20px;font-variant-numeric:tabular-nums}
+#sl{position:absolute;right:18px;bottom:26px;width:112px;height:112px;border-radius:50%;border:3px solid #fff8ec;background:#24161b66;pointer-events:auto;font-size:25px;font-weight:800;font-style:italic;touch-action:none}
+#sl.on,#ni.on{background:var(--hot)}#ni{position:absolute;right:30px;bottom:152px;width:86px;height:86px;border-radius:50%;border:3px solid #7fd4ff;background:#24161b66;pointer-events:auto;font-size:20px;font-weight:800;font-style:italic;touch-action:none}#ni.no{opacity:.45}
+#nos{position:absolute;left:20px;bottom:122px;width:128px;height:7px;background:#24161b88;border-radius:4px;overflow:hidden}#nb{display:block;height:100%;background:#7fd4ff;transform-origin:left}
+#gr{position:absolute;left:20px;bottom:96px;font-size:20px}
+#sw{display:flex;gap:8px;margin:0 0 6px}#sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff8ec55;cursor:pointer}#sw button[aria-pressed=true]{border-color:#fff}#sw button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#stick{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;border:2px solid #fff8ec88;display:none}#stick i{position:absolute;left:30px;top:30px;width:44px;height:44px;border-radius:50%;background:#fff8eccc}
+#mute,#quit{position:fixed;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#24161b66;display:grid;place-items:center;cursor:pointer;z-index:3}#mute{right:12px}#quit{right:12px;top:62px}
+svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#load{position:fixed;inset:0;background:#d98a52;display:grid;place-items:center;font-size:26px;z-index:5;text-align:center;padding:20px}
+@media (max-height:480px){.pan{justify-content:center;background:linear-gradient(90deg,#24161bd9 30%,#24161b00 80%)}h1{font-size:40px}.pan{overflow-y:auto;touch-action:pan-y}#msg{top:14%;font-size:30px}#prog{left:140px;top:24px}.b{min-height:46px;margin-top:8px}p{margin-bottom:8px}}
+@media (hover:hover) and (pointer:fine){#sl,#ni{display:none}}
+</style>
+<div id="hud" hidden><div id="time">0:00.0</div><div id="pos"></div><div id="prog"></div><div id="msg"></div><div id="pts"></div><div id="cnt"></div><div id="sc"></div><div id="spd"><span id="kmh">0</span><small>km/jam</small></div><div id="gr"></div><div id="stick"><i></i></div><div id="nos"><i id="nb"></i></div><button id="ni">NITRO</button><button id="sl">REM</button></div>
+<div class="pan" id="menu" hidden><div class="in"><h1>Kelok Senja</h1><div class="chips" id="tr" role="group" aria-label="Pilih jalur"></div>
+<div id="car"><button id="cp" aria-label="Mobil sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="cname"></b><span id="cinfo"></span><div id="st"><span>Kencang<i><u id="s0"></u></i></span><span>Lincah<i><u id="s1"></u></i></span><span>Drift<i><u id="s2"></u></i></span></div></div><button id="cn" aria-label="Mobil berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div id="sw" role="group" aria-label="Warna mobil"></div><p id="best"></p><button class="b p" id="solo">Balap lawan bot</button><div class="row r3"><button class="b" id="time1">Kejar waktu</button><button class="b" id="multi">Mabar</button><button class="b" id="board">Papan skor</button></div></div></div>
+<div class="pan" id="lob" hidden><div class="in"><h2>Mabar</h2><div id="l1"><p id="lmsg">Buat ruang, lalu kirim tautannya ke teman. Balapan mulai setelah semua menekan Siap.</p><label>Nama kamu<input id="nm" maxlength="14" autocomplete="off"></label><button class="b p" id="mk">Buat ruang baru</button><div class="row" style="margin-top:10px"><label>Kode ruang<input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters"></label><button class="b" id="jn">Gabung</button></div></div>
+<div id="l2" hidden><p style="margin:0">Kode ruang · <span id="ltr"></span></p><div id="code"></div><ul id="pl"></ul><button class="b p" id="rdy">Siap</button><button class="b" id="inv">Undang teman</button></div><button class="b" id="back">Kembali</button></div></div>
+<div class="pan" id="bd" hidden><div class="in"><h2>Papan skor</h2><div class="chips" id="bt"></div><p id="bm" role="status"></p><ul id="bl"></ul><label>Nama kamu di papan<input id="bn" maxlength="14" autocomplete="off"></label><button class="b" id="bb">Kembali</button></div></div>
+<div class="pan" id="res" hidden><div class="in"><h2 id="rt"></h2><p id="rs"></p><p id="rb"></p><ul id="rl"></ul><button class="b p" id="again">Main lagi</button><button class="b" id="home">Menu utama</button></div></div>
+<button id="mute" aria-label="Suara"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="snd" d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>
+<button id="quit" aria-label="Keluar ke menu" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="load">Menyiapkan mobil dan jalan…</div>
+<script src="three.min.js?v=1"></script>
+<script src="net.js?v=1"></script>
+<script src="world.js?v=1"></script>
+<script src="car.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body></html>
