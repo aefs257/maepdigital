@@ -12,10 +12,11 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:#d98a52;color:var(--ink);font:600 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#app{position:fixed;inset:0;overflow:hidden}#app.rot{inset:auto;left:0;top:0;transform-origin:0 0}
 canvas{display:block}#c{position:fixed;inset:0;width:100%;height:100%}
 button,input{font:inherit;color:inherit}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body><div id="app">
 <canvas id="c"></canvas>
 <style>
 .pan{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 28px;background:linear-gradient(#24161b00 35%,#24161bd9 82%)}
@@ -55,23 +56,40 @@ ul{list-style:none;margin:0 0 12px;padding:0}li{display:flex;gap:10px;align-item
 #mute,#quit{position:fixed;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#24161b66;display:grid;place-items:center;cursor:pointer;z-index:3}#mute{right:12px}#quit{right:12px;top:62px}
 svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #load{position:fixed;inset:0;background:#d98a52;display:grid;place-items:center;font-size:26px;z-index:5;text-align:center;padding:20px}
-@media (max-height:480px){.pan{justify-content:center;background:linear-gradient(90deg,#24161bd9 30%,#24161b00 80%)}h1{font-size:40px}.pan{overflow-y:auto;touch-action:pan-y}#msg{top:14%;font-size:30px}#prog{left:140px;top:24px}.b{min-height:46px;margin-top:8px}p{margin-bottom:8px}}
-@media (hover:hover) and (pointer:fine){#sl,#ni{display:none}}
+#cam,#gear{position:fixed;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#24161b66;display:grid;place-items:center;cursor:pointer;z-index:3}#gear{right:64px}#quit{right:116px;top:10px}#cam{right:168px}
+#mute:focus-visible,#gear:focus-visible,#cam:focus-visible,#quit:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#set{background:#24161b;z-index:4}#set .chips button{white-space:nowrap}#set h3{margin:14px 0 6px;font-size:19px}#set .chips button{padding:0 4px;font-size:18px}
+#prog{right:18px}
+#kk,#whl{position:absolute;display:none;pointer-events:auto;touch-action:none}
+#kk{left:18px;bottom:26px;width:204px;height:104px}#kk span{position:absolute;top:4px;width:96px;height:96px;border-radius:50%;border:3px solid #fff8ec;background:#24161b66;display:grid;place-items:center}#kk span:last-child{right:0}#kk span.on{background:var(--hot)}#kk svg{width:44px;height:44px;stroke-width:2.5}
+#whl{left:20px;bottom:16px;width:172px;height:172px;cursor:grab}#whl svg{width:100%;height:100%;stroke:none;filter:drop-shadow(0 2px 8px #24161b80)}
+.k-tombol #kk,.k-stir #whl,.k-analog #stick{display:block}#stick{left:112px;bottom:36px;margin:0;opacity:.6}#stick.on{bottom:auto;margin:-52px;opacity:1}
+#app:not(.touch) #sl,#app:not(.touch) #ni,#app:not(.touch) #kk,#app:not(.touch) #whl,#app:not(.touch) #stick,#app:not(.touch) .hp{display:none}
+.touch #spd{font-size:58px;bottom:212px}.touch #gr{bottom:262px}.touch #sc{bottom:262px}.touch #nos{bottom:290px}
+.ls.touch #spd{left:50%;transform:translateX(-50%);bottom:16px;white-space:nowrap}.ls.touch #gr{left:calc(50% - 74px);bottom:68px}.ls.touch #sc{left:calc(50% - 4px);bottom:68px}.ls.touch #nos{left:calc(50% - 74px);width:148px;bottom:98px}
+.ls.touch #ni{right:148px;bottom:22px}
+.ls .pan{padding:12px 24px;justify-content:flex-start;background:linear-gradient(90deg,#24161bd9 30%,#24161b00 80%);overflow-y:auto;touch-action:pan-x pan-y}.ls .pan .in{margin:auto 0}.ls #set{background:#24161b}
+.ls h1{font-size:40px;margin-bottom:8px}.ls h2{font-size:34px}.ls #msg{top:15%;font-size:32px}.ls #prog{left:170px;right:236px;top:28px}.ls .b{min-height:44px;margin-top:7px}.ls p{margin-bottom:8px}.ls .chips{margin-bottom:8px}.ls .chips button{height:42px}.ls #car{margin-bottom:7px}.ls #car>button{height:58px}.ls #set .in{max-width:640px}.ls #set .g3{display:grid;grid-template-columns:3fr 2fr;gap:0 24px}.ls #set .g3>:last-child{grid-column:1/-1}
+.ss h1{font-size:30px;margin-bottom:6px}.ss .chips button{height:40px}.ss #sw{margin:0}.ss #sw button{height:38px;width:38px}.ss #menu #best{display:none}.ss .b{min-height:42px;margin-top:6px;padding:4px 12px}.ss #car{margin-bottom:5px}.ss #car>button{height:52px}.ss .pan{padding:8px 24px}.ss input{height:42px}.ss h2{font-size:28px;margin-bottom:4px}.ss #code{font-size:40px}
 </style>
-<div id="hud" hidden><div id="time">0:00.0</div><div id="pos"></div><div id="prog"></div><div id="msg"></div><div id="pts"></div><div id="cnt"></div><div id="sc"></div><div id="spd"><span id="kmh">0</span><small>km/jam</small></div><div id="gr"></div><div id="stick"><i></i></div><div id="nos"><i id="nb"></i></div><button id="ni">NITRO</button><button id="sl">REM</button></div>
+<div id="hud" hidden><div id="time">0:00.0</div><div id="pos"></div><div id="prog"></div><div id="msg"></div><div id="pts"></div><div id="cnt"></div><div id="sc"></div><div id="spd"><span id="kmh">0</span><small>km/jam</small></div><div id="gr"></div><div id="stick"><i></i></div><div id="kk" role="group" aria-label="Belok kiri dan kanan"><span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div><div id="whl" aria-label="Stir"><svg viewBox="0 0 172 172"><circle cx="86" cy="86" r="72" fill="#24161b55" stroke="#1b1416" stroke-width="22"/><circle cx="86" cy="86" r="72" fill="none" stroke="#fff8ec" stroke-width="2" opacity=".5"/><path d="M20 82h48l8 22v50h20v-50l8-22h48v-10H104a26 26 0 0 0-36 0H20z" fill="#1b1416"/><circle cx="86" cy="86" r="20" fill="#ff5a36"/><path d="M76 6h20v18H76z" fill="#ff5a36"/></svg></div><div id="nos"><i id="nb"></i></div><button id="ni">NITRO</button><button id="sl">REM</button></div>
 <div class="pan" id="menu" hidden><div class="in"><h1>Kelok Senja</h1><div class="chips" id="tr" role="group" aria-label="Pilih jalur"></div>
 <div id="car"><button id="cp" aria-label="Mobil sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="cname"></b><span id="cinfo"></span><div id="st"><span>Kencang<i><u id="s0"></u></i></span><span>Lincah<i><u id="s1"></u></i></span><span>Drift<i><u id="s2"></u></i></span></div></div><button id="cn" aria-label="Mobil berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div id="sw" role="group" aria-label="Warna mobil"></div><p id="best"></p><button class="b p" id="solo">Balap lawan bot</button><div class="row r3"><button class="b" id="time1">Kejar waktu</button><button class="b" id="multi">Mabar</button><button class="b" id="board">Papan skor</button></div></div></div>
 <div class="pan" id="lob" hidden><div class="in"><h2>Mabar</h2><div id="l1"><p id="lmsg">Buat ruang, lalu kirim tautannya ke teman. Balapan mulai setelah semua menekan Siap.</p><label>Nama kamu<input id="nm" maxlength="14" autocomplete="off"></label><button class="b p" id="mk">Buat ruang baru</button><div class="row" style="margin-top:10px"><label>Kode ruang<input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters"></label><button class="b" id="jn">Gabung</button></div></div>
 <div id="l2" hidden><p style="margin:0">Kode ruang · <span id="ltr"></span></p><div id="code"></div><ul id="pl"></ul><button class="b p" id="rdy">Siap</button><button class="b" id="inv">Undang teman</button></div><button class="b" id="back">Kembali</button></div></div>
+<div class="pan" id="set" hidden><div class="in"><h2>Pengaturan</h2><div class="g3"><div class="hp"><h3>Cara belok</h3><div class="chips" id="sk"></div></div><div class="hp"><h3>Posisi layar</h3><div class="chips" id="sl2"></div></div><div><h3>Jarak kamera</h3><div class="chips" id="sc2"></div></div></div><button class="b p" id="sd">Selesai</button></div></div>
 <div class="pan" id="bd" hidden><div class="in"><h2>Papan skor</h2><div class="chips" id="bt"></div><p id="bm" role="status"></p><ul id="bl"></ul><label>Nama kamu di papan<input id="bn" maxlength="14" autocomplete="off"></label><button class="b" id="bb">Kembali</button></div></div>
 <div class="pan" id="res" hidden><div class="in"><h2 id="rt"></h2><p id="rs"></p><p id="rb"></p><ul id="rl"></ul><button class="b p" id="again">Main lagi</button><button class="b" id="home">Menu utama</button></div></div>
 <button id="mute" aria-label="Suara"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="snd" d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>
+<button id="gear" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+<button id="cam" aria-label="Ubah jarak kamera" hidden><svg viewBox="0 0 24 24"><path d="M3 8h11v9H3zM14 11l6-3v9l-6-3"/></svg></button>
 <button id="quit" aria-label="Keluar ke menu" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="load">Menyiapkan mobil dan jalan…</div>
-<script src="three.min.js?v=1"></script>
-<script src="net.js?v=1"></script>
-<script src="world.js?v=1"></script>
-<script src="car.js?v=1"></script>
-<script src="game.js?v=1"></script>
+</div>
+<script src="three.min.js?v=2"></script>
+<script src="net.js?v=2"></script>
+<script src="world.js?v=2"></script>
+<script src="car.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body></html>
