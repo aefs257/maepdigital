@@ -88,14 +88,15 @@ const CAR=(()=>{
    this.r=0;this.yaw=0;this.roll=0;this.pit=0;this.pv=0;scene.add(o)}
   set(c){this.m.color.set(c)}
   model(k){this.k=k;const d=MOD[k];this.mb.geometry=G.b[k];this.mw.geometry=G.w[k];this.mt.geometry=G.tr[k];this.m.userData.g.value=d.g;this.m.userData.sp.value=d.stripe}
+  polisi(on){if(!this.lb){if(!on)return;const g=this.lb=new T.Group,B=(w,h,d,m,x)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),m);q.position.x=x;g.add(q);return q};if(!M.lr){M.lr=new T.MeshBasicMaterial({color:0xff0000,fog:false});M.lb=new T.MeshBasicMaterial({color:0x0000ff,fog:false});M.pl=new T.MeshBasicMaterial({map:tex(512,110,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#0f3f9e';c.font='italic 800 108px "Barlow Condensed",sans-serif';c.textAlign='center';c.fillText('POLISI',w/2,92)}),transparent:true,color:0xb0b0b0,side:T.DoubleSide})}B(1.12,.05,.3,M.tr,0).position.y=-.07;B(.5,.12,.24,M.lr,-.28);B(.5,.12,.24,M.lb,.28);g.position.set(0,1.40,.62);for(const s of[-1,1]){const q=new T.Mesh(new T.PlaneGeometry(1.15,.25),M.pl);q.position.set(s*1.012,-.76,-.62);q.rotation.y=s*PI/2;g.add(q)}this.b.add(g)}this.lb.visible=!!on}
   refresh(){for(const m of[this.m,...Object.values(M)])m.needsUpdate=true}
   ghost(){const m=new T.MeshBasicMaterial({color:new T.Color(.45,.85,1.25),transparent:true,opacity:.26,depthWrite:false});this.o.traverse(x=>{if(x.isMesh){x.material=m;x.castShadow=false}});this.o.children.forEach(c=>{if(c.material&&c.isMesh)c.visible=false});this.isG=1}
   update(p,dt,clock){const e=1-Math.exp(-dt*9);this.yaw=mix(this.yaw,p.sl*.52,1-Math.exp(-dt*7));const ac=dt>0?(p.v-this.pv)/dt:0;this.pv=p.v;this.roll=mix(this.roll,p.ln*.055,e);this.pit=mix(this.pit,clamp(-ac*.0022,-.035,.045),1-Math.exp(-dt*6));
    roadPos(p.s,p.n,this.o.position);this.o.position.y+=.02;const cr=p.crash>0?1.6-p.crash:0,sp=cr?cr*7.5*Math.exp(-cr*.55)*(p.cs||1):0;if(cr)this.o.position.y+=Math.max(0,Math.sin(cr*5))*.35*Math.exp(-cr*2);
    const g=Math.atan((at(RY,p.s+1.5)-at(RY,p.s-1.5))/3),y=this.yaw+p.psi+sp;this.o.rotation.set(g*Math.cos(sp+this.yaw),-(at(RH,p.s)+y),-g*Math.sin(sp+this.yaw)*1);
    const vib=Math.sin(clock*47)*.0025*Math.min(1,p.v/40);this.b.rotation.set(-this.pit,0,this.roll+(cr?Math.sin(cr*9)*.12*Math.exp(-cr*2):0));this.b.position.y=vib-Math.abs(this.roll)*.2;
-   this.m.userData.L.value=TRK.city?lampAt(p.s,p.n):0;if(!this.isG){this.gl.visible=!!TRK.rain&&!cr;this.gl.scale.x=1;}
+   this.m.userData.L.value=TRK.night?lampAt(p.s,p.n):0;if(!this.isG){this.gl.visible=!!TRK.rain&&!cr;this.gl.scale.x=1;}
    this.r-=p.v*dt/.342;for(const w of this.w){w.sp.rotation.x=w.f?this.r:(p.br&&Math.abs(p.sl)>.3?this.r*.3:this.r);if(w.f)w.h.rotation.y=-clamp((p.st||0)*.32*(1-Math.min(.6,p.v/120))-p.sl*.62,-.6,.6)}
-   this.m.userData.br.value=mix(this.m.userData.br.value,p.br?1:0,1-Math.exp(-dt*25));const f=p.nit&&!cr;for(const q of this.fl){q.visible=!!f;if(f)q.scale.set(1,1,.6+Math.random()*.7)}}
+   this.m.userData.br.value=mix(this.m.userData.br.value,p.br?1:0,1-Math.exp(-dt*25));if(this.lb?.visible){const q=Math.sin(clock*22)>0;M.lr.color.setRGB(q?9:.35,.02,.02);M.lb.color.setRGB(.03,.1,q?.4:10)}const f=p.nit&&!cr;for(const q of this.fl){q.visible=!!f;if(f)q.scale.set(1,1,.6+Math.random()*.7)}}
  }
  return{Car,MOD}})();
