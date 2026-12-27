@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Kelok Senja</title>
-<meta name="description" content="Balap mobil 3D di browser. Tiga jalur, tiga mobil, mabar sampai 5 orang.">
+<meta name="description" content="Balap mobil 3D di browser. Tujuh jalur, delapan mobil, garasi modifikasi, mabar sampai 5 orang.">
 <meta property="og:title" content="Kelok Senja">
 <meta property="og:description" content="Balap mobil 3D di browser. Mabar sampai 5 orang.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a36'/%3E%3Cpath d='M9 27C9 17 23 17 23 5' stroke='%23fff8ec' stroke-width='5' fill='none'/%3E%3C/svg%3E">
@@ -76,13 +76,18 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 .ls .pan{padding:12px 24px;justify-content:flex-start;background:linear-gradient(90deg,#24161bd9 30%,#24161b00 80%);overflow-y:auto;touch-action:pan-x pan-y}.ls .pan .in{margin:auto 0}.ls #set{background:#24161b}
 .ls h1{font-size:40px;margin-bottom:8px}.ls h2{font-size:34px}.ls #msg{top:15%;font-size:32px}.ls #prog{left:170px;right:236px;top:28px}.ls .b{min-height:44px;margin-top:7px}.ls p{margin-bottom:8px}.ls .chips{margin-bottom:8px}.ls .chips button{height:42px}.ls #car{margin-bottom:7px}.ls #car>button{height:58px}.ls #set .in{max-width:640px}.ls #set .g3{display:grid;grid-template-columns:3fr 2fr;gap:0 24px}.ls #set .g3>:nth-child(n+3){grid-column:1/-1}.ls #set{overflow-y:auto}
 .ss h1{font-size:30px;margin-bottom:6px}.ss .chips button{height:40px}.ss #sw{margin:0}.ss #sw button{height:38px;width:38px}.ss #menu #best{display:none}.ss .b{min-height:42px;margin-top:6px;padding:4px 12px}.ss .r3 .b{padding:4px 2px}.ss #car{margin-bottom:5px}.ss #car>button{height:52px}.ss .pan{padding:8px 24px}.ss input{height:42px}.ss h2{font-size:28px;margin-bottom:4px}.ss #code{font-size:40px}
+#wr{display:flex;gap:10px;align-items:center;margin-bottom:4px}#wr #sw{margin:0}#gar{flex:1;height:44px;border:2px solid #fff8ec;border-radius:6px;background:#24161b66;font-size:19px;font-weight:700;cursor:pointer}.ss #gar{height:38px}
+#gh{display:flex;align-items:center;gap:8px;margin-bottom:8px}#gh h2{flex:1;margin:0;font-size:30px;text-align:center;white-space:nowrap}#gh button{width:44px;height:44px;border:0;border-radius:6px;background:#fff8ec24;display:grid;place-items:center;cursor:pointer}
+#gt button{flex:none;padding:0 14px;white-space:nowrap}#go{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:148px;margin-bottom:4px}#go button{height:44px;padding:0 14px;border:2px solid #fff8ec55;border-radius:6px;background:#24161b66;font-size:18px;font-weight:700;cursor:pointer}#go .w{width:44px;padding:0;font-size:14px}#go button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #24161b,0 0 0 4px #fff8ec}#go button:not(.w)[aria-pressed=true]{background:#fff8ec;color:var(--night);box-shadow:none}
+#grs .row .b{font-size:19px;padding:8px 4px;white-space:nowrap}#gar:focus-visible,#gh button:focus-visible,#go button:focus-visible{outline:3px solid #fff;outline-offset:2px}#grs{background:linear-gradient(#24161b00 30%,#24161be6 60%)}.ls #grs{background:linear-gradient(90deg,#24161bd9 34%,#24161b00 62%)}.ls #grs .in{max-width:392px}.ss #go{gap:7px;min-height:134px}.ss #go button{height:38px}.ss #go .w{width:42px}
 </style>
 <div id="hud" hidden><div id="time">0:00.0</div><div id="pos"></div><div id="hpb" hidden><i id="hpi"></i></div><div id="prog"></div><div id="msg"></div><div id="pts"></div><div id="cnt"></div><div id="sc"></div><div id="spd"><span id="kmh">0</span><small>km/jam</small></div><div id="gr"></div><div id="stick"><i></i></div><div id="kk" role="group" aria-label="Belok kiri dan kanan"><span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div><div id="whl" aria-label="Stir"><svg viewBox="0 0 172 172"><circle cx="86" cy="86" r="72" fill="#24161b55" stroke="#1b1416" stroke-width="22"/><circle cx="86" cy="86" r="72" fill="none" stroke="#fff8ec" stroke-width="2" opacity=".5"/><path d="M20 82h48l8 22v50h20v-50l8-22h48v-10H104a26 26 0 0 0-36 0H20z" fill="#1b1416"/><circle cx="86" cy="86" r="20" fill="#ff5a36"/><path d="M76 6h20v18H76z" fill="#ff5a36"/></svg></div><div id="nos"><i id="nb"></i></div><button id="ni">NITRO</button><button id="sl">REM</button></div>
 <div class="pan" id="menu" hidden><div class="in"><h1>Kelok Senja</h1><div class="chips" id="tr" role="group" aria-label="Pilih jalur"></div>
 <div id="car"><button id="cp" aria-label="Mobil sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="cname"></b><span id="cinfo"></span><div id="st"><span>Kencang<i><u id="s0"></u></i></span><span>Lincah<i><u id="s1"></u></i></span><span>Drift<i><u id="s2"></u></i></span></div></div><button id="cn" aria-label="Mobil berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div id="sw" role="group" aria-label="Warna mobil"></div><p id="best"></p><button class="b p" id="solo">Balap lawan bot</button><div class="row r3"><button class="b" id="misi">Misi</button><button class="b" id="time1">Kejar waktu</button><button class="b" id="multi">Mabar</button><button class="b" id="board">Papan skor</button></div></div></div>
+<div id="wr"><div id="sw" role="group" aria-label="Warna mobil"></div><button id="gar">Garasi</button></div><p id="best"></p><button class="b p" id="solo">Balap lawan bot</button><div class="row r3"><button class="b" id="misi">Misi</button><button class="b" id="time1">Kejar waktu</button><button class="b" id="multi">Mabar</button><button class="b" id="board">Papan skor</button></div></div></div>
 <div class="pan" id="lob" hidden><div class="in"><h2>Mabar</h2><div id="l1"><p id="lmsg">Buat ruang, lalu kirim tautannya ke teman. Balapan mulai setelah semua menekan Siap.</p><label>Nama kamu<input id="nm" maxlength="14" autocomplete="off"></label><button class="b p" id="mk">Buat ruang baru</button><div class="row" style="margin-top:10px"><label>Kode ruang<input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters"></label><button class="b" id="jn">Gabung</button></div></div>
 <div id="l2" hidden><p style="margin:0">Kode ruang · <span id="ltr"></span></p><div id="code"></div><ul id="pl"></ul><button class="b p" id="rdy">Siap</button><button class="b" id="inv">Undang teman</button></div><button class="b" id="back">Kembali</button></div></div>
+<div class="pan" id="grs" hidden><div class="in"><div id="gh"><button id="gp" aria-label="Mobil sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="gm"></h2><button id="gn" aria-label="Mobil berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="chips" id="gt" role="group" aria-label="Bagian mobil"></div><div id="go" role="group" aria-label="Pilihan"></div><div class="row"><button class="b" id="gr0">Kembali ke asli</button><button class="b p" id="gs">Selesai</button></div></div></div>
 <div class="pan" id="mis" hidden><div class="in"><h2 id="mt"></h2><div id="ml"></div><button class="b" id="mb">Kembali</button></div></div>
 <div class="pan" id="set" hidden><div class="in"><h2>Pengaturan</h2><div class="g3"><div class="hp"><h3>Cara belok</h3><div class="chips" id="sk"></div></div><div class="hp"><h3>Posisi layar</h3><div class="chips" id="sl2"></div></div><div><h3>Jarak kamera</h3><div class="chips" id="sc2"></div></div><div><h3>Kualitas grafis</h3><div class="chips" id="gk2"></div></div><div><h3>Warna</h3><div class="chips" id="fl2"></div></div></div><button class="b p" id="sd">Selesai</button></div></div>
 <div class="pan" id="bd" hidden><div class="in"><h2>Papan skor</h2><div class="chips" id="bt"></div><p id="bm" role="status"></p><ul id="bl"></ul><label>Nama kamu di papan<input id="bn" maxlength="14" autocomplete="off"></label><button class="b" id="bb">Kembali</button></div></div>
@@ -93,10 +98,10 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 <button id="quit" aria-label="Keluar ke menu" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="load">Menyiapkan mobil dan jalan…</div>
 </div>
-<script src="three.min.js?v=5"></script>
-<script src="net.js?v=5"></script>
-<script src="world.js?v=5"></script>
-<script src="gfx.js?v=5"></script>
-<script src="car.js?v=5"></script>
-<script src="game.js?v=5"></script>
+<script src="three.min.js?v=6"></script>
+<script src="net.js?v=6"></script>
+<script src="world.js?v=6"></script>
+<script src="gfx.js?v=6"></script>
+<script src="car.js?v=6"></script>
+<script src="game.js?v=6"></script>
 </body></html>
