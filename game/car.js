@@ -84,18 +84,19 @@ const CAR=(()=>{
    for(const z of[-1.36,1.32])for(const s of[-1,1]){const w=add(this.b,new T.CylinderGeometry(.40,.40,.46,20,1).rotateZ(PI/2),M.in,false);w.position.set(s*.70,.342,z)}
    const ao=add(o,new T.PlaneGeometry(2.7,5.5).rotateX(-PI/2),M.ao,false);ao.position.y=.02;ao.renderOrder=2;
    this.w=[];for(const z of[-1.36,1.32])for(const s of[-1,1]){const h=new T.Group;h.position.set(s*.845,.342,z);const sp=new T.Group;add(sp,G.t,M.t);const r=add(sp,G.r,M.r);const d=add(sp,G.d,M.d,false);if(s<0){r.rotation.y=PI;d.rotation.y=PI}const cl=add(h,new T.BoxGeometry(.05,.15,.07),M.cal,false);cl.position.set(s*.05,.06,.13);h.add(sp);o.add(h);this.w.push({h,sp,f:z<0,s})}
+   this.bm=[-1,1].map(s=>{const q=add(this.b,M.bmG||(M.bmG=new T.ConeGeometry(1.7,11,18,1,true).rotateX(PI/2).translate(0,0,-5.5)),M.bm||(M.bm=sinarMat(1,.93,.78,.20)),false);q.position.set(s*.66,.56,-2.1);q.rotation.x=-.035;q.visible=false;return q});
    this.fl=[-1,1].map(s=>{const f=add(this.b,new T.ConeGeometry(.055,.9,10,1,true).rotateX(PI/2).translate(0,0,.45),M.fl,false);f.position.set(s*.30,.40,2.27);f.visible=false;return f});
    this.r=0;this.yaw=0;this.roll=0;this.pit=0;this.pv=0;scene.add(o)}
   set(c){this.m.color.set(c)}
   model(k){this.k=k;const d=MOD[k];this.mb.geometry=G.b[k];this.mw.geometry=G.w[k];this.mt.geometry=G.tr[k];this.m.userData.g.value=d.g;this.m.userData.sp.value=d.stripe}
   polisi(on){if(!this.lb){if(!on)return;const g=this.lb=new T.Group,B=(w,h,d,m,x)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),m);q.position.x=x;g.add(q);return q};if(!M.lr){M.lr=new T.MeshBasicMaterial({color:0xff0000,fog:false});M.lb=new T.MeshBasicMaterial({color:0x0000ff,fog:false});M.pl=new T.MeshBasicMaterial({map:tex(512,110,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#0f3f9e';c.font='italic 800 108px "Barlow Condensed",sans-serif';c.textAlign='center';c.fillText('POLISI',w/2,92)}),transparent:true,color:0xb0b0b0,side:T.DoubleSide})}B(1.12,.05,.3,M.tr,0).position.y=-.07;B(.5,.12,.24,M.lr,-.28);B(.5,.12,.24,M.lb,.28);g.position.set(0,1.40,.62);for(const s of[-1,1]){const q=new T.Mesh(new T.PlaneGeometry(1.15,.25),M.pl);q.position.set(s*1.012,-.76,-.62);q.rotation.y=s*PI/2;g.add(q)}this.b.add(g)}this.lb.visible=!!on}
-  refresh(){for(const m of[this.m,...Object.values(M)])m.needsUpdate=true}
+  refresh(){for(const m of[this.m,...Object.values(M)])if(m.isMaterial)m.needsUpdate=true}
   ghost(){const m=new T.MeshBasicMaterial({color:new T.Color(.45,.85,1.25),transparent:true,opacity:.26,depthWrite:false});this.o.traverse(x=>{if(x.isMesh){x.material=m;x.castShadow=false}});this.o.children.forEach(c=>{if(c.material&&c.isMesh)c.visible=false});this.isG=1}
   update(p,dt,clock){const e=1-Math.exp(-dt*9);this.yaw=mix(this.yaw,p.sl*.52,1-Math.exp(-dt*7));const ac=dt>0?(p.v-this.pv)/dt:0;this.pv=p.v;this.roll=mix(this.roll,p.ln*.055,e);this.pit=mix(this.pit,clamp(-ac*.0022,-.035,.045),1-Math.exp(-dt*6));
    roadPos(p.s,p.n,this.o.position);this.o.position.y+=.02;const cr=p.crash>0?1.6-p.crash:0,sp=cr?cr*7.5*Math.exp(-cr*.55)*(p.cs||1):0;if(cr)this.o.position.y+=Math.max(0,Math.sin(cr*5))*.35*Math.exp(-cr*2);
    const g=Math.atan((at(RY,p.s+1.5)-at(RY,p.s-1.5))/3),y=this.yaw+p.psi+sp;this.o.rotation.set(g*Math.cos(sp+this.yaw),-(at(RH,p.s)+y),-g*Math.sin(sp+this.yaw)*1);
    const vib=Math.sin(clock*47)*.0025*Math.min(1,p.v/40);this.b.rotation.set(-this.pit,0,this.roll+(cr?Math.sin(cr*9)*.12*Math.exp(-cr*2):0));this.b.position.y=vib-Math.abs(this.roll)*.2;
-   this.m.userData.L.value=TRK.night?lampAt(p.s,p.n):0;if(!this.isG){this.gl.visible=!!TRK.rain&&!cr;this.gl.scale.x=1;}
+   this.m.userData.L.value=TRK.night?lampAt(p.s,p.n):0;if(!this.isG){this.gl.visible=!!TRK.rain&&!cr;this.gl.scale.x=1;for(const q of this.bm)q.visible=!!TRK.dark&&GK>0&&!cr}
    this.r-=p.v*dt/.342;for(const w of this.w){w.sp.rotation.x=w.f?this.r:(p.br&&Math.abs(p.sl)>.3?this.r*.3:this.r);if(w.f)w.h.rotation.y=-clamp((p.st||0)*.32*(1-Math.min(.6,p.v/120))-p.sl*.62,-.6,.6)}
    this.m.userData.br.value=mix(this.m.userData.br.value,p.br?1:0,1-Math.exp(-dt*25));if(this.lb?.visible){const q=Math.sin(clock*22)>0;M.lr.color.setRGB(q?9:.35,.02,.02);M.lb.color.setRGB(.03,.1,q?.4:10)}const f=p.nit&&!cr;for(const q of this.fl){q.visible=!!f;if(f)q.scale.set(1,1,.6+Math.random()*.7)}}
  }
