@@ -169,5 +169,11 @@ const CAR=(()=>{
    this.m.userData.L.value=TRK.night?lampAt(p.s,p.n):0;this.m.userData.dt.value=GK;if(!this.isG){this.gl.visible=!!TRK.rain&&!cr;this.gl.scale.x=1;for(const q of this.bm)q.visible=!!TRK.dark&&GK>0&&!cr}
    this.r-=p.v*dt/.342;for(const w of this.w){w.sp.rotation.x=w.f?this.r:(p.br&&Math.abs(p.sl)>.3?this.r*.3:this.r);if(w.f)w.h.rotation.y=-clamp((p.st||0)*.32*(1-Math.min(.6,p.v/120))-p.sl*.62,-.6,.6)}
    this.m.userData.br.value=mix(this.m.userData.br.value,p.br?1:0,1-Math.exp(-dt*25));if(this.lb?.visible){const q=Math.sin(clock*22)>0;M.lr.color.setRGB(q?9:.35,.02,.02);M.lb.color.setRGB(.03,.1,q?.4:10)}const f=(p.nit||p.letup>0)&&!cr;p.letup=(p.letup||0)-dt;for(const q of this.fl){q.visible=!!f;if(f)q.scale.set(1,1,.6+Math.random()*.7)}}
+  // gerak bebas (mode kota): posisi dan arah langsung
+  bebas(p,dt,clock){const o=this.o;this.yaw=mix(this.yaw,p.sl*.25,1-Math.exp(-dt*7));const ac=dt>0?(p.v-this.pv)/dt:0;this.pv=p.v;this.roll=mix(this.roll,clamp(p.st*p.v*.0028,-.06,.06),1-Math.exp(-dt*8));this.pit=mix(this.pit,clamp(-ac*.0024,-.035,.045),1-Math.exp(-dt*6));
+   o.position.set(p.x,(p.y||0)+.02,p.z);o.rotation.set(0,-p.h-this.yaw*.0,0);this.b.rotation.set(-this.pit,0,this.roll);this.b.position.y=(this.ty||0)+Math.sin(clock*47)*.002*Math.min(1,Math.abs(p.v)/20)-Math.abs(this.roll)*.2;
+   const U=this.m.userData;U.L.value=0;U.dt.value=GK;this.gl.visible=false;for(const q of this.bm)q.visible=false;for(const q of this.fl)q.visible=false;
+   this.r-=p.v*dt/.342;for(const w of this.w){w.sp.rotation.x=this.r;if(w.f)w.h.rotation.y=-clamp(p.st*.5,-.55,.55)}U.br.value=mix(U.br.value,p.br?1:0,1-Math.exp(-dt*20));
+   if(this.lb?.visible){const q=Math.sin(clock*22)>0;M.lr.color.setRGB(q?9:.35,.02,.02);M.lb.color.setRGB(.03,.1,q?.4:10)}}
  }
  return{Car,MOD,MS,BATAS,bawaan,baca,VW2,GW,NW}})();
