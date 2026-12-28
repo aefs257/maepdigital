@@ -72,7 +72,7 @@ const ORANG=(()=>{
   mulut(o){return this.B.kepala.localToWorld(o.copy(this.mt||MT0))}
   jalan(v,dt,o={}){const r=sstep(2.6,4.6,v),f=v<.1?0:mix(1.05,1.42,r)*mix(1,v/1.5,.45*(1-r));this.w+=dt*f*PI*2*.92;const s=Math.sin(this.w),c=Math.cos(this.w),m=clamp(v/1.3,0,1),am=m*mix(.46,.86,r),T0={};const br=Math.sin(performance.now()*.0016+this.kd0||0)*.012;
    T0.lRx=s*am+r*.12*m;T0.lLx=-s*am+r*.12*m;T0.kR=-(.10*m+Math.max(0,c)*mix(.95,1.75,r)*m);T0.kL=-(.10*m+Math.max(0,-c)*mix(.95,1.75,r)*m);T0.fR=clamp(-T0.lRx-T0.kR,-.3,.35)*.6*m;T0.fL=clamp(-T0.lLx-T0.kL,-.3,.35)*.6*m;
-   T0.aRx=-s*am*.85;T0.aLx=s*am*.85;T0.aRz=.09+r*.10;T0.aLz=.09+r*.10;T0.eR=.16+m*.18+r*1.15;T0.eL=.16+m*.18+r*1.15;T0.px=-.02-r*.20+br;T0.py=-s*.13*m;T0.hy=s*.09*m;T0.hz=c*.03*m;T0.turun=-.012*m-Math.abs(s)*mix(.022,.05,r)*m;T0.nx=r*.12;Object.assign(T0,o);return T0}
+   T0.aRx=-s*am*.85;T0.aLx=s*am*.85;T0.aRz=.09+r*.10;T0.aLz=.09+r*.10;T0.eR=.16+m*.18+r*1.15;T0.eL=.16+m*.18+r*1.15;T0.px=-.02-r*.20+br;T0.py=-s*.13*m;T0.hy=s*.09*m;T0.hz=c*.03*m;T0.turun=-.012*m-Math.abs(s)*mix(.022,.05,r)*m;T0.nx=r*.12;if(this.o.g=='f'){T0.hy*=1.7;T0.hz*=2.2;T0.lRz=T0.lLz=-.03*m;T0.aRz-=.03;T0.aLz-=.03;T0.px+=.02;if(m<.1){T0.hz=.035;T0.lLx=.07;T0.kL=-.16;T0.pz=-.03}}Object.assign(T0,o);return T0}
  }
  const N0={};for(const n of'turun maju hx hy hz px py pz nx ny nz aRx aRz eR aLx aLz eL lRx lRz kR fR lLx lLz kL fL'.split(' '))N0[n]=0;
  const BJ=['#c8452e','#2f6f8f','#e8e2d4','#3f7a55','#d9a02e','#7a4a7a','#33415c','#b8657a','#5f8f8a','#22262c'],CL=['#27303f','#3b3a38','#4a5a72','#5a4a3a','#1d2028','#7b745f'],RK=['#7a3b4a','#33415c','#c9a27a','#2f5f55'];
@@ -83,6 +83,8 @@ const ORANG=(()=>{
  return{Orang,acak}})();
 // lampu ruangan: posisi dan terang (0 di luar rumah)
 ORANG.dalam={value:0};ORANG.lampu={value:[0,1,2].map(()=>new T.Vector4(0,0,0,0))};
+// berbaring di kasur: kepala ke arah +x, muka condong sebesar 'c' dari atas ke arah +z
+ORANG.baring=(o,x,y,z,c,T0,dt)=>{o.pose({...T0},dt,6);const V=ORANG.W||(ORANG.W=[new V3,new V3,new V3,new T.Matrix4]);V[1].set(1,0,0);V[2].set(0,-Math.cos(c),-Math.sin(c));V[0].crossVectors(V[1],V[2]);V[3].makeBasis(V[0],V[1],V[2]);o.g.quaternion.setFromRotationMatrix(V[3]);o.g.position.set(x,y,z);o.g.updateMatrixWorld(true)};
 // dua orang dewasa saling mendekap; S = {x,z,h} titik tengah dan arah a. Jarak, tunduk, dan jinjit dikoreksi dari posisi mulut.
 ORANG.peluk=(a,b,jenis,t,dt,S)=>{const cium=jenis=='cium',m=sstep(0,.7,t),go=Math.sin(t*1.3)*.02,V=ORANG.V||(ORANG.V=[new V3,new V3,new V3]);
  if(S.k===undefined){S.k=0;S.g=0}const mundur=1-sstep(0,.6,t),jr=(cium?.31+S.g:.265)+mundur*.30,sp=cium?0:.055*m,fx=Math.sin(S.h),fz=-Math.cos(S.h),rx=Math.cos(S.h),rz=Math.sin(S.h),tinggiA=a.g.scale.y>=b.g.scale.y;

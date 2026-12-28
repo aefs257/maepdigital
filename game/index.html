@@ -80,7 +80,7 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 #gh{display:flex;align-items:center;gap:8px;margin-bottom:8px}#gh h2{flex:1;margin:0;font-size:30px;text-align:center;white-space:nowrap}#gh button{width:44px;height:44px;border:0;border-radius:6px;background:#fff8ec24;display:grid;place-items:center;cursor:pointer}
 #gt button{flex:none;padding:0 14px;white-space:nowrap}#go{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:148px;margin-bottom:4px}#go button{height:44px;padding:0 14px;border:2px solid #fff8ec55;border-radius:6px;background:#24161b66;font-size:18px;font-weight:700;cursor:pointer}#go .w{width:44px;padding:0;font-size:14px}#go button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #24161b,0 0 0 4px #fff8ec}#go button:not(.w)[aria-pressed=true]{background:#fff8ec;color:var(--night);box-shadow:none}
 #grs .row .b{font-size:19px;padding:8px 4px;white-space:nowrap}#gar:focus-visible,#gh button:focus-visible,#go button:focus-visible{outline:3px solid #fff;outline-offset:2px}#grs{background:linear-gradient(#24161b00 30%,#24161be6 60%)}.ls #grs{background:linear-gradient(90deg,#24161bd9 34%,#24161b00 62%)}.ls #grs .in{max-width:392px}.ss #go{gap:7px;min-height:134px}.ss #go button{height:38px}.ss #go .w{width:42px}
-#utm .b{padding:8px 6px}#kbx h3{margin:8px 0 4px;font-size:18px}#kbx,#kbB{background:linear-gradient(#24161b66,#24161bee 60%)}.ls #kbx{background:linear-gradient(90deg,#24161be0 40%,#24161b00 85%)}#kbB{z-index:3}.ls #kbB{background:linear-gradient(90deg,#24161bee 40%,#24161b33 85%)}
+#utm .b{padding:8px 6px}#kbx h3{margin:8px 0 4px;font-size:18px}#kbx,#kbB{background:linear-gradient(#24161b66,#24161bee 60%)}.ls #kbx{background:linear-gradient(90deg,#24161be0 40%,#24161b00 85%)}#kbB{z-index:3}#kbL{background:linear-gradient(#24161b00 45%,#24161be6 66%)}.ls #kbL{background:linear-gradient(90deg,#24161be0 30%,#24161b00 58%)}.ls #kbL .in{max-width:360px}#kbLb button{flex:none;padding:0 14px;white-space:nowrap}.chips button:disabled{opacity:.5}#kbLw{display:flex;flex-wrap:wrap;gap:8px}#kbLw .w{width:44px;height:44px;border:2px solid #fff8ec55;border-radius:6px;cursor:pointer}#kbLw .w[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #24161b,0 0 0 4px #fff8ec}#kbLw .w:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (min-width:700px) and (min-height:501px){#kbL{background:linear-gradient(90deg,#24161be0 26%,#24161b00 52%);justify-content:center}}.lem #kbI,.lem #kbM,.lem #kbP,.lem #kbH,.lem #kbSt,.lem #quit,.lem #cam{display:none!important}#kbLs{min-height:24px;margin:6px 0 0}#kbLb{flex-wrap:wrap}.ls #kbB{background:linear-gradient(90deg,#24161bee 40%,#24161b33 85%)}
 .kota #hud>*{display:none!important}.kota.touch.kbm.k-tombol #kk,.kota.touch.kbm.k-stir #whl,.kota.touch.kbm.k-analog #stick{display:block!important}
 #kb{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 8px #24161bb0}#kb button,#kbSt{pointer-events:auto;touch-action:none}
 #kbI{position:absolute;left:142px;top:14px;display:flex;flex-direction:column;line-height:1.05}#kbUang{font-size:27px;font-variant-numeric:tabular-nums}#kbBt{font-size:22px;letter-spacing:2px;color:#ffd24a}#kbKm{font-size:20px;font-variant-numeric:tabular-nums}
@@ -102,6 +102,7 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 <div id="l2" hidden><p style="margin:0">Kode ruang · <span id="ltr"></span></p><div id="code"></div><ul id="pl"></ul><button class="b p" id="rdy">Siap</button><button class="b" id="inv">Undang teman</button></div><button class="b" id="back">Kembali</button></div></div>
 <div class="pan" id="kbx" hidden><div class="in"><h2>Kota Bebas</h2><p>Jelajahi kota sesukamu: jalan kaki, naik mobil apa saja, kejar-kejaran dengan polisi, dan jalankan misi.</p><h3>Kamu</h3><div class="chips" id="kbA"></div><h3>Pasanganmu</h3><div class="chips" id="kbE"></div><div class="row"><button class="b" id="kbK">Kembali</button><button class="b p" id="kbG">Masuk kota</button></div></div></div>
 <div id="kb" hidden><div id="kbI"><b id="kbUang"></b><span id="kbBt" aria-label="Tingkat buronan"></span><span id="kbKm"></span></div><canvas id="kbM" width="220" height="220" aria-label="Peta kecil"></canvas><div id="kbS" hidden></div><div id="kbF"></div><div id="kbP" role="status"></div><div id="kbSt" aria-label="Analog jalan"><i></i></div><div id="kbR"><div><button id="kbNg">NGOBROL</button><button id="kbIk">TUNGGU</button><button id="kbPl" class="s">PELUK</button><button id="kbCi" class="s">CIUM</button></div><div><button id="kbKl">KLAKSON</button><button id="kbTg">DRIFT</button><button id="kbLari">LARI</button><button id="kbAk" class="s">MASUK</button><button id="kbNaik" class="s">NAIK</button><button id="kbRem" class="g">REM</button><button id="kbGas" class="g s">GAS</button></div></div><p id="kbH">WASD jalan dan menyetir · Shift lari · E naik/turun/masuk · G peluk · C cium · T ngobrol · Spasi drift · H klakson</p></div>
+<div class="pan" id="kbL" hidden><div class="in"><h2>Lemari baju</h2><div class="chips" id="kbLo" role="group" aria-label="Siapa"></div><div class="chips" id="kbLb" role="group" aria-label="Pilihan baju"></div><div id="kbLw" role="group" aria-label="Warna baju"></div><p id="kbLs" role="status"></p><button class="b p" id="kbLx">Selesai</button></div></div>
 <div class="pan" id="kbB" hidden><div class="in"><h2 id="kbJ"></h2><p id="kbD"></p><p id="kbU"></p><div class="row"><button class="b" id="kbN">Nanti saja</button><button class="b p" id="kbY">Mulai misi</button></div></div></div>
 <div class="pan" id="grs" hidden><div class="in"><div id="gh"><button id="gp" aria-label="Mobil sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="gm"></h2><button id="gn" aria-label="Mobil berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="chips" id="gt" role="group" aria-label="Bagian mobil"></div><div id="go" role="group" aria-label="Pilihan"></div><div class="row"><button class="b" id="gr0">Kembali ke asli</button><button class="b p" id="gs">Selesai</button></div></div></div>
 <div class="pan" id="mis" hidden><div class="in"><h2 id="mt"></h2><div id="ml"></div><button class="b" id="mb">Kembali</button></div></div>
@@ -114,15 +115,15 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 <button id="quit" aria-label="Keluar ke menu" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="load">Menyiapkan mobil dan jalan…</div>
 </div>
-<script>window.KELOK_V="?v=8"</script>
-<script src="three.min.js?v=8"></script>
-<script src="net.js?v=8"></script>
-<script src="world.js?v=8"></script>
-<script src="gfx.js?v=8"></script>
-<script src="car.js?v=8"></script>
-<script src="orang.js?v=8"></script>
-<script src="manusia.js?v=8"></script>
-<script src="rumah.js?v=8"></script>
-<script src="kota.js?v=8"></script>
-<script src="game.js?v=8"></script>
+<script>window.KELOK_V="?v=9"</script>
+<script src="three.min.js?v=9"></script>
+<script src="net.js?v=9"></script>
+<script src="world.js?v=9"></script>
+<script src="gfx.js?v=9"></script>
+<script src="car.js?v=9"></script>
+<script src="orang.js?v=9"></script>
+<script src="manusia.js?v=9"></script>
+<script src="rumah.js?v=9"></script>
+<script src="kota.js?v=9"></script>
+<script src="game.js?v=9"></script>
 </body></html>
