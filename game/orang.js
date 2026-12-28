@@ -2,7 +2,7 @@
 const ORANG=(()=>{
  const TL=['hip','perut','dada','leher','kepala','bahuR','sikuR','tanganR','bahuL','sikuL','tanganL','pahaR','lututR','kakiR','pahaL','lututL','kakiL','mata'],IB={};TL.forEach((n,i)=>IB[n]=i);
  const SK=['#e8b894','#d39a72','#bd8158','#a06a45','#84543a'],RB=['#15110f','#241812','#3a2417','#0f0e10'];
- const L1=.285,L2=.255;
+ const L1_=.285,L2_=.255;
  function geo(o){
   const f=o.g=='f',P=[],C=[],SI=[],SW=[],IX=[],cc=new T.Color,seg=14;
   const put=(x,y,z,col,w)=>{P.push(x,y-.045*sstep(1.47,1.565,y),z);cc.set(col);C.push(cc.r,cc.g,cc.b);let a=[0,0,0,0],b=[0,0,0,0];w.forEach(([n,v],i)=>{a[i]=IB[n];b[i]=v});SI.push(...a);SW.push(...b);return P.length/3-1};
@@ -50,24 +50,26 @@ const ORANG=(()=>{
    if(o.gaya=='sanggul')bola(0,1.735,.118,.046,.044,.042,rb,K,null,14,10);
    if(o.gaya=='topi'){tab([[0,1.715,.004,.101,.114,o.topi,K],[0,1.765,.006,.096,.108,o.topi,K],[0,1.797,.010,.060,.070,o.topi,K]],20);bola(0,1.716,-.130,.074,.007,.070,o.topi,K,null,16,6)}}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setAttribute('skinIndex',new T.Uint16BufferAttribute(SI,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(SW,4));g.setIndex(IX);g.computeVertexNormals();return g}
- const POS=o=>{const a=o.g=='f'?.176:.206;return{hip:[0,.95,0],perut:[0,1.08,0],dada:[0,1.20,0],leher:[0,1.48,.004],kepala:[0,1.53,0],bahuR:[a,1.41,0],sikuR:[a,1.41-L1,0],tanganR:[a,1.41-L1-L2,0],bahuL:[-a,1.41,0],sikuL:[-a,1.41-L1,0],tanganL:[-a,1.41-L1-L2,0],pahaR:[.084,.92,0],lututR:[.084,.50,0],kakiR:[.084,.085,0],pahaL:[-.084,.92,0],lututL:[-.084,.50,0],kakiL:[-.084,.085,0],mata:[0,1.628,-.075]}},IND={perut:'hip',dada:'perut',leher:'dada',kepala:'leher',bahuR:'dada',sikuR:'bahuR',tanganR:'sikuR',bahuL:'dada',sikuL:'bahuL',tanganL:'sikuL',pahaR:'hip',lututR:'pahaR',kakiR:'lututR',pahaL:'hip',lututL:'pahaL',kakiL:'lututL',mata:'kepala'};
+ const POS=o=>{const a=o.g=='f'?.176:.206;return{hip:[0,.95,0],perut:[0,1.08,0],dada:[0,1.20,0],leher:[0,1.48,.004],kepala:[0,1.53,0],bahuR:[a,1.41,0],sikuR:[a,1.41-L1_,0],tanganR:[a,1.41-L1_-L2_,0],bahuL:[-a,1.41,0],sikuL:[-a,1.41-L1_,0],tanganL:[-a,1.41-L1_-L2_,0],pahaR:[.084,.92,0],lututR:[.084,.50,0],kakiR:[.084,.085,0],pahaL:[-.084,.92,0],lututL:[-.084,.50,0],kakiL:[-.084,.085,0],mata:[0,1.628,-.075]}},IND={perut:'hip',dada:'perut',leher:'dada',kepala:'leher',bahuR:'dada',sikuR:'bahuR',tanganR:'sikuR',bahuL:'dada',sikuL:'bahuL',tanganL:'sikuL',pahaR:'hip',lututR:'pahaR',kakiR:'lututR',pahaL:'hip',lututL:'pahaL',kakiL:'lututL',mata:'kepala'};
  let MT;const mat=()=>MT||(MT=new T.MeshStandardMaterial({vertexColors:true,roughness:.72,envMapIntensity:.55}),MT.userData.k='orang',MT.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.a=0.;')},MT);
  const DW=new V3(0,-1,0),a1=new V3,a2=new V3,a3=new V3,a4=new V3,qa=new T.Quaternion,qb=new T.Quaternion,eu=new T.Euler;
+ const MT0=new V3(0,.031,-.104);
  class Orang{
-  constructor(scene,o){this.o=o;const g=this.g=new T.Group,ms=this.m=new T.SkinnedMesh(geo(o),mat()),ps=POS(o),B=this.B={};for(const n of TL){const b=B[n]=new T.Bone;b.name=n}for(const n of TL){const p=IND[n],a=ps[n],c=p?ps[p]:[0,0,0];B[n].position.set(a[0]-c[0],a[1]-c[1],a[2]-c[2]);(p?B[p]:ms).add(B[n])}
+  constructor(scene,o){this.o=o;this.D={};this.x=this.z=this.y=0;this.h=0;this.w=0;this.kd=rnd()*4;this.merem=0;this.tR=new V3;this.tL=new V3;if(!scene)return;const g=this.g=new T.Group,ms=this.m=new T.SkinnedMesh(geo(o),mat()),ps=POS(o),B=this.B={};for(const n of TL){const b=B[n]=new T.Bone;b.name=n}for(const n of TL){const p=IND[n],a=ps[n],c=p?ps[p]:[0,0,0];B[n].position.set(a[0]-c[0],a[1]-c[1],a[2]-c[2]);(p?B[p]:ms).add(B[n])}
    ms.updateMatrixWorld(true);ms.bind(new T.Skeleton(TL.map(n=>B[n])));ms.castShadow=ms.receiveShadow=true;ms.frustumCulled=false;g.add(ms);g.scale.setScalar(o.tinggi||1);scene.add(g);
-   this.D={};this.x=this.z=this.y=0;this.h=0;this.w=0;this.kd=rnd()*4;this.merem=0;this.ikR=this.ikL=0;this.tR=new V3;this.tL=new V3;B.mata.scale.setScalar(.01)}
+   B.mata.scale.setScalar(.01)}
   // pose: sasaran sudut tiap sendi, dihaluskan
   pose(T0,dt,k=10){const e=1-Math.exp(-dt*k),D=this.D;for(const n in N0)D[n]=mix(D[n]||0,T0[n]||0,e);const B=this.B,d=D;
-   B.hip.position.y=.95+d.turun;B.hip.position.z=d.maju;B.hip.rotation.set(d.hx,d.hy,d.hz);B.perut.rotation.set(d.px*.5,d.py*.5,d.pz*.5);B.dada.rotation.set(d.px*.5,d.py*.5,d.pz*.5);B.leher.rotation.set(d.nx*.45,d.ny*.4,d.nz*.4);B.kepala.rotation.set(d.nx*.55,d.ny*.6,d.nz*.6);
+   B.hip.position.y=(this.hy||.95)+d.turun;B.hip.position.z=d.maju;B.hip.rotation.set(d.hx,d.hy,d.hz);B.perut.rotation.set(d.px*.5,d.py*.5,d.pz*.5);B.dada.rotation.set(d.px*.5,d.py*.5,d.pz*.5);B.leher.rotation.set(d.nx*.45,d.ny*.4,d.nz*.4);B.kepala.rotation.set(d.nx*.55,d.ny*.6,d.nz*.6);
    B.bahuR.rotation.set(d.aRx,0,d.aRz);B.sikuR.rotation.set(d.eR,0,0);B.bahuL.rotation.set(d.aLx,0,-d.aLz);B.sikuL.rotation.set(d.eL,0,0);
    B.pahaR.rotation.set(d.lRx,0,d.lRz);B.lututR.rotation.x=d.kR;B.kakiR.rotation.x=d.fR;B.pahaL.rotation.set(d.lLx,0,-d.lLz);B.lututL.rotation.x=d.kL;B.kakiL.rotation.x=d.fL;
-   if(B.tanganR.quaternion.w<1){B.tanganR.quaternion.identity();B.tanganL.quaternion.identity()}this.kd-=dt;if(this.kd<-.13)this.kd=2+rnd()*4;const m=Math.max(this.merem,this.kd<0?1:0);const s=B.mata.scale.y;B.mata.scale.setScalar(mix(s,m?1:.01,1-Math.exp(-dt*(this.merem?7:40))));
+   if(B.tanganR.quaternion.w<1){B.tanganR.quaternion.identity();B.tanganL.quaternion.identity()}this.kd-=dt;if(this.kd<-.13)this.kd=2+rnd()*4;const m=Math.max(this.merem,this.kd<0?1:0);this.kedip(m,dt);
    this.g.position.set(this.x,this.y,this.z);this.g.rotation.y=-this.h}
+  kedip(m,dt){const B=this.B,s=B.mata.scale.y;B.mata.scale.setScalar(mix(s,m?1:.01,1-Math.exp(-dt*(this.merem?7:40))))}
   // tangan meraih titik dunia
-  raih(n,t,w,luar=.6,arah){if(w<.01)return;const B=this.B,s=n=='R'?1:-1,u=B['bahu'+n],e=B['siku'+n];B.dada.updateWorldMatrix(true,false);a1.copy(t);B.dada.worldToLocal(a1).sub(u.position);let d=a1.length();const mx=(L1+L2+.03)*.995;if(d>mx){a1.multiplyScalar(mx/d);d=mx}d=Math.max(d,.12);const LL=L2+.03,c=clamp((L1*L1+d*d-LL*LL)/(2*L1*d),-1,1),A=Math.acos(c);a2.copy(a1).normalize();a3.set(s*luar,-.7,.25).addScaledVector(a2,-a2.dot(a3)).normalize();
+  raih(n,t,w,luar=.6,arah){if(w<.01)return;const L1=this.l1||L1_,L2=this.l2||L2_,B=this.B,s=n=='R'?1:-1,u=B['bahu'+n],e=B['siku'+n];u.parent.updateWorldMatrix(true,false);a1.copy(t);u.parent.worldToLocal(a1).sub(u.position);let d=a1.length();const mx=(L1+L2+.03)*.995;if(d>mx){a1.multiplyScalar(mx/d);d=mx}d=Math.max(d,.12);const LL=L2+.03,c=clamp((L1*L1+d*d-LL*LL)/(2*L1*d),-1,1),A=Math.acos(c);a2.copy(a1).normalize();a3.set(s*luar,-.7,.25).addScaledVector(a2,-a2.dot(a3)).normalize();
    a4.copy(a2).multiplyScalar(Math.cos(A)).addScaledVector(a3,Math.sin(A));qa.setFromUnitVectors(DW,a4);u.quaternion.slerp(qa,w);a3.copy(a4).multiplyScalar(-L1).add(a1).normalize();qb.copy(u.quaternion).invert();a3.applyQuaternion(qb);qa.setFromUnitVectors(DW,a3);e.quaternion.slerp(qa,w);const k=B['tangan'+n];k.quaternion.identity();if(arah){e.updateWorldMatrix(true,false);e.matrixWorld.decompose(a1,qb,a4);a2.copy(arah).normalize().applyQuaternion(qb.invert());qa.setFromUnitVectors(DW,a2);k.quaternion.slerp(qa,w*.85)}}
-  mulut(o){return this.B.kepala.localToWorld(o.set(0,.031,-.104))}
+  mulut(o){return this.B.kepala.localToWorld(o.copy(this.mt||MT0))}
   jalan(v,dt,o={}){const r=sstep(2.6,4.6,v),f=v<.1?0:mix(1.05,1.42,r)*mix(1,v/1.5,.45*(1-r));this.w+=dt*f*PI*2*.92;const s=Math.sin(this.w),c=Math.cos(this.w),m=clamp(v/1.3,0,1),am=m*mix(.46,.86,r),T0={};const br=Math.sin(performance.now()*.0016+this.kd0||0)*.012;
    T0.lRx=s*am+r*.12*m;T0.lLx=-s*am+r*.12*m;T0.kR=-(.10*m+Math.max(0,c)*mix(.95,1.75,r)*m);T0.kL=-(.10*m+Math.max(0,-c)*mix(.95,1.75,r)*m);T0.fR=clamp(-T0.lRx-T0.kR,-.3,.35)*.6*m;T0.fL=clamp(-T0.lLx-T0.kL,-.3,.35)*.6*m;
    T0.aRx=-s*am*.85;T0.aLx=s*am*.85;T0.aRz=.09+r*.10;T0.aLz=.09+r*.10;T0.eR=.16+m*.18+r*1.15;T0.eL=.16+m*.18+r*1.15;T0.px=-.02-r*.20+br;T0.py=-s*.13*m;T0.hy=s*.09*m;T0.hz=c*.03*m;T0.turun=-.012*m-Math.abs(s)*mix(.022,.05,r)*m;T0.nx=r*.12;Object.assign(T0,o);return T0}
@@ -79,6 +81,8 @@ const ORANG=(()=>{
   if(g=='f'){o.gaya=pk(['panjang','sanggul','hijab','hijab','panjang']);if(o.gaya=='hijab'){o.hij=pk(['#d9c3a4','#33506e','#8a4a5c','#3f6350','#ece7dc','#222428']);o.panjang=true}else if(rnd()<.45){o.rok=pk(RK)}}
   else{o.gaya=pk(['cepak','rapi','topi','rapi']);o.topi=pk(['#22262c','#b8402e','#33506e']);o.jenggot=rnd()<.3;o.pendek=rnd()<.2;if(rnd()<.4)o.kerah=o.sh}return o}
  return{Orang,acak}})();
+// lampu ruangan: posisi dan terang (0 di luar rumah)
+ORANG.dalam={value:0};ORANG.lampu={value:[0,1,2].map(()=>new T.Vector4(0,0,0,0))};
 // dua orang dewasa saling mendekap; S = {x,z,h} titik tengah dan arah a. Jarak, tunduk, dan jinjit dikoreksi dari posisi mulut.
 ORANG.peluk=(a,b,jenis,t,dt,S)=>{const cium=jenis=='cium',m=sstep(0,.7,t),go=Math.sin(t*1.3)*.02,V=ORANG.V||(ORANG.V=[new V3,new V3,new V3]);
  if(S.k===undefined){S.k=0;S.g=0}const mundur=1-sstep(0,.6,t),jr=(cium?.31+S.g:.265)+mundur*.30,sp=cium?0:.055*m,fx=Math.sin(S.h),fz=-Math.cos(S.h),rx=Math.cos(S.h),rz=Math.sin(S.h),tinggiA=a.g.scale.y>=b.g.scale.y;
@@ -87,5 +91,5 @@ ORANG.peluk=(a,b,jenis,t,dt,S)=>{const cium=jenis=='cium',m=sstep(0,.7,t),go=Mat
   p.pose({...p.jalan(0,dt),px:cium?(tall?-.10-.24*k:-.10+.06*k):-.06,pz:go*s,hz:go*.4,nx:cium?(tall?-.10-.42*k:.10+.36*k):(tall?-.12:.16),nz:cium?.30:-.22,ny:cium?0:.22,aRz:.3,aLz:.3,turun:jj,fR:-jj*7,fL:-jj*7},dt,7);
   const tg=p.o.g=='f'&&q.o.g=='m',sy=q.g.scale.y,f1=fx*s,f2=fz*s,r1=rx*s,r2=rz*s;
   for(const[n,sd]of[['R',1],['L',-1]]){const y=(tg?1.385:n=='R'?1.26:1.09)*sy,dp=tg?.05:.085,l=(tg?.095:n=='R'?.10:.115)*sd;V[0].set(q.x+f1*dp+r1*l,y+q.y,q.z+f2*dp+r2*l);V[1].set(-r1*sd+f1*.25,tg?.1:n=='R'?.25:-.05,-r2*sd+f2*.25);p.raih(n,V[0],m,tg?1.1:1.2,V[1])}}
- if(cium&&t>.3){const T=tinggiA?a:b,R=tinggiA?b:a;T.mulut(V[0]);R.mulut(V[1]);S.k=clamp(S.k+(V[0].y-V[1].y)*dt*24,0,1.25);a.mulut(V[0]);b.mulut(V[1]);S.g=clamp(S.g-((V[1].x-V[0].x)*fx+(V[1].z-V[0].z)*fz+.004)*dt*9,-.12,.24)}
+ if(cium&&t>.3){const T=tinggiA?a:b,R=tinggiA?b:a;T.mulut(V[0]);R.mulut(V[1]);S.k=clamp(S.k+(V[0].y-V[1].y)*dt*24,0,1.25);a.mulut(V[0]);b.mulut(V[1]);S.g=clamp(S.g-((V[1].x-V[0].x)*fx+(V[1].z-V[0].z)*fz+.012)*dt*9,-.12,.24)}
 };
