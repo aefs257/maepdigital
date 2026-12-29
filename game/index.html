@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Kelok Senja</title>
-<meta name="description" content="Balap mobil 3D di browser. Tujuh jalur, delapan mobil, garasi modifikasi, mode Kota Bebas, mabar sampai 5 orang.">
+<meta name="description" content="Balap mobil 3D di browser. Tujuh jalur, delapan mobil, garasi modifikasi, mode Kota Bebas, Monster Truck 12 level, mabar sampai 5 orang.">
 <meta property="og:title" content="Kelok Senja">
 <meta property="og:description" content="Balap mobil 3D di browser. Mabar sampai 5 orang.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a36'/%3E%3Cpath d='M9 27C9 17 23 17 23 5' stroke='%23fff8ec' stroke-width='5' fill='none'/%3E%3C/svg%3E">
@@ -95,11 +95,16 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 #app:not(.touch) #kbGas,#app:not(.touch) #kbRem,#app:not(.touch) #kbTg,#app:not(.touch) #kbLari{display:none}
 #app:not(.ls) #kbI{top:18px}#app:not(.ls) #kbS{top:140px;max-width:88vw}#app:not(.ls).touch #kbR button{width:66px;height:66px;font-size:15px}#app:not(.ls).touch #kbR .g{width:78px;height:78px;font-size:19px}#app:not(.ls).touch #kbR{right:12px;gap:10px}#app:not(.ls).touch #kbR>div{gap:8px}#app:not(.ls).touch #kbSt{bottom:112px;left:18px;width:116px;height:116px}#app:not(.ls).touch #kbSt i{left:31px;top:31px}
 #app:not(.ls) #kbI{top:62px}#app:not(.ls).touch #kbKl{display:none}#app:not(.ls).touch #kbSt{bottom:196px}.kota:not(.ls).touch #kk,.kota:not(.ls).touch #whl,.kota:not(.ls).touch #stick{bottom:200px}
+.truk #sl,.truk #ni,.truk #gr,.truk #sc,.truk #hpb,.truk #cnt{display:none!important}#prog i.ck{width:4px;height:12px;margin-left:-2px;border:0;border-radius:2px;background:#ffd24a}
+#mnR{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-end;pointer-events:none;text-shadow:0 1px 8px #24161bb0}#mnR>div{display:flex;gap:12px;align-items:flex-end}#mnR button{pointer-events:auto;touch-action:none;width:74px;height:74px;border-radius:50%;border:3px solid #fff8ec;background:#24161b80;font-size:17px;font-weight:800;font-style:italic;cursor:pointer;padding:0}#mnR .g{width:96px;height:96px;font-size:23px}#mnR #mnGas{background:var(--hot)}#mnR #mnNi{border-color:#7fd4ff}#mnR button.on{background:#fff8ec!important;color:var(--night);text-shadow:none}#mnR button:focus-visible,#mnG button:focus-visible{outline:3px solid #fff;outline-offset:2px}#app:not(.touch) #mnGas,#app:not(.touch) #mnRem,#app:not(.touch) #mnNi{display:none}
+#mnK{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;margin:0;font-size:16px;pointer-events:none;white-space:nowrap;text-shadow:0 1px 8px #24161b}.touch #mnK{display:none}
+#mnP{background:#24161b;z-index:4;overflow-y:auto;touch-action:pan-x pan-y;justify-content:flex-start}#mnP .in{max-width:760px;margin:auto}.ls #mnP{background:#24161b}#mnO{display:flex;align-items:baseline;gap:12px}#mnO h2{flex:1}#mnB{color:#ffd24a;white-space:nowrap}#mnI{margin-bottom:6px}#mnG h3{margin:12px 0 6px;font-size:19px}#mnG div{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}#mnG button{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:left;border:0;border-radius:6px;background:#fff8ec1f;padding:9px 12px;min-height:60px;cursor:pointer}#mnG button:disabled{opacity:.5;cursor:default}#mnG b{font-size:20px;font-weight:700}#mnG em{font-style:normal;color:#ffd24a;font-size:17px;white-space:nowrap}#mnG span{grid-column:1/-1;font-size:16px;line-height:1.2}#mnH{background:linear-gradient(#24161b40,#24161bd9 62%)}#mnS b{color:#ffd24a;font-size:22px}
+#utm{gap:8px;align-items:stretch}.truk #msg{top:62px;left:50%;right:auto;transform:translateX(-50%);max-width:70vw;padding:5px 14px;border-radius:6px;background:#24161bb8;font-size:23px;line-height:1.1;text-shadow:none}.truk #msg:empty{display:none}#app.truk.touch.ls #spd{left:18px;transform:none;bottom:auto;top:78px;font-size:38px}#app.truk.touch.ls #nos{left:18px;bottom:auto;top:118px;width:112px}.truk:not(.ls).touch #kk,.truk:not(.ls).touch #whl,.truk:not(.ls).touch #stick{bottom:200px}.truk:not(.ls) #msg{top:118px;max-width:88vw}#app.truk.touch:not(.ls) #mnR{right:12px;gap:10px}#app.truk.touch:not(.ls) #spd{bottom:auto;top:98px;font-size:40px}#app.truk.touch:not(.ls) #nos{bottom:auto;top:140px;width:112px}.truk:not(.ls).touch #msg{top:164px}#app.truk.touch:not(.ls) #mnR button{width:66px;height:66px;font-size:15px}#app.truk.touch:not(.ls) #mnR .g{width:80px;height:80px;font-size:20px}#utm .b{font-size:19px;line-height:1.1}
 </style>
 <div id="hud" hidden><div id="time">0:00.0</div><div id="pos"></div><div id="hpb" hidden><i id="hpi"></i></div><div id="prog"></div><div id="msg"></div><div id="pts"></div><div id="cnt"></div><div id="sc"></div><div id="spd"><span id="kmh">0</span><small>km/jam</small></div><div id="gr"></div><div id="stick"><i></i></div><div id="kk" role="group" aria-label="Belok kiri dan kanan"><span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div><div id="whl" aria-label="Stir"><svg viewBox="0 0 172 172"><circle cx="86" cy="86" r="72" fill="#24161b55" stroke="#1b1416" stroke-width="22"/><circle cx="86" cy="86" r="72" fill="none" stroke="#fff8ec" stroke-width="2" opacity=".5"/><path d="M20 82h48l8 22v50h20v-50l8-22h48v-10H104a26 26 0 0 0-36 0H20z" fill="#1b1416"/><circle cx="86" cy="86" r="20" fill="#ff5a36"/><path d="M76 6h20v18H76z" fill="#ff5a36"/></svg></div><div id="nos"><i id="nb"></i></div><button id="ni">NITRO</button><button id="sl">REM</button></div>
 <div class="pan" id="menu" hidden><div class="in"><h1>Kelok Senja</h1><div class="chips" id="tr" role="group" aria-label="Pilih jalur"></div>
 <div id="car"><button id="cp" aria-label="Mobil sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="cname"></b><span id="cinfo"></span><div id="st"><span>Kencang<i><u id="s0"></u></i></span><span>Lincah<i><u id="s1"></u></i></span><span>Drift<i><u id="s2"></u></i></span></div></div><button id="cn" aria-label="Mobil berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div id="wr"><div id="sw" role="group" aria-label="Warna mobil"></div><button id="gar">Garasi</button></div><p id="best"></p><div class="row" id="utm"><button class="b p" id="solo">Balap lawan bot</button><button class="b p" id="kotaB">Kota Bebas</button></div><div class="row r3"><button class="b" id="misi">Misi</button><button class="b" id="time1">Kejar waktu</button><button class="b" id="multi">Mabar</button><button class="b" id="board">Papan skor</button></div></div></div>
+<div id="wr"><div id="sw" role="group" aria-label="Warna mobil"></div><button id="gar">Garasi</button></div><p id="best"></p><div class="row" id="utm"><button class="b p" id="solo">Lawan bot</button><button class="b p" id="kotaB">Kota Bebas</button><button class="b p" id="trukB">Monster Truck</button></div><div class="row r3"><button class="b" id="misi">Misi</button><button class="b" id="time1">Kejar waktu</button><button class="b" id="multi">Mabar</button><button class="b" id="board">Papan skor</button></div></div></div>
 <div class="pan" id="lob" hidden><div class="in"><h2>Mabar</h2><div id="l1"><p id="lmsg">Buat ruang, lalu kirim tautannya ke teman. Balapan mulai setelah semua menekan Siap.</p><label>Nama kamu<input id="nm" maxlength="14" autocomplete="off"></label><button class="b p" id="mk">Buat ruang baru</button><div class="row" style="margin-top:10px"><label>Kode ruang<input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters"></label><button class="b" id="jn">Gabung</button></div></div>
 <div id="l2" hidden><p style="margin:0">Kode ruang · <span id="ltr"></span></p><div id="code"></div><ul id="pl"></ul><button class="b p" id="rdy">Siap</button><button class="b" id="inv">Undang teman</button></div><button class="b" id="back">Kembali</button></div></div>
 <div class="pan" id="kbx" hidden><div class="in"><h2>Kota Bebas</h2><p>Jelajahi kota sesukamu: jalan kaki, naik mobil apa saja, kejar-kejaran dengan polisi, dan jalankan misi.</p><h3>Kamu</h3><div class="chips" id="kbA"></div><h3>Pasanganmu</h3><div class="chips" id="kbE"></div><div class="row"><button class="b" id="kbK">Kembali</button><button class="b p" id="kbG">Masuk kota</button></div></div></div>
@@ -107,6 +112,9 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 <div id="kbPt" hidden><canvas id="kbPc" aria-label="Peta kota. Ketuk untuk memberi tanda."></canvas><div id="kbPs"><h2>Peta kota</h2><p id="kbPi" role="status"></p><div id="kbPl2" role="group" aria-label="Tandai tempat"></div><button id="kbPh">Hapus tanda</button><button class="b p" id="kbPx">Tutup peta</button></div></div>
 <div class="pan" id="kbL" hidden><div class="in"><h2>Lemari baju</h2><div class="chips" id="kbLo" role="group" aria-label="Siapa"></div><div class="chips" id="kbLb" role="group" aria-label="Pilihan baju"></div><div id="kbLw" role="group" aria-label="Warna baju"></div><p id="kbLs" role="status"></p><button class="b p" id="kbLx">Selesai</button></div></div>
 <div class="pan" id="kbB" hidden><div class="in"><h2 id="kbJ"></h2><p id="kbD"></p><p id="kbU"></p><div class="row"><button class="b" id="kbN">Nanti saja</button><button class="b p" id="kbY">Mulai misi</button></div></div></div>
+<div id="mnR" hidden><div><button id="mnUl" aria-label="Ulang dari cek terakhir">ULANG</button><button id="mnNi">NITRO</button></div><div><button id="mnRem" class="g">REM</button><button id="mnGas" class="g">GAS</button></div></div><p id="mnK" hidden>W gas · S rem/mundur · A D belok · Shift nitro · R ulang dari cek</p>
+<div class="pan" id="mnP" hidden><div class="in"><div id="mnO"><h2>Monster Truck</h2><span id="mnB"></span></div><div class="chips" id="mnT" role="group" aria-label="Pilih truk"></div><p id="mnI"></p><div id="mnG"></div><button class="b" id="mnM">Menu utama</button></div></div>
+<div class="pan" id="mnH" hidden><div class="in"><h2 id="mnJ"></h2><p id="mnW"></p><ul id="mnS"></ul><button class="b p" id="mnL">Level berikutnya</button><div class="row"><button class="b" id="mnA">Ulangi</button><button class="b" id="mnD">Daftar level</button></div></div></div>
 <div class="pan" id="grs" hidden><div class="in"><div id="gh"><button id="gp" aria-label="Mobil sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="gm"></h2><button id="gn" aria-label="Mobil berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="chips" id="gt" role="group" aria-label="Bagian mobil"></div><div id="go" role="group" aria-label="Pilihan"></div><div class="row"><button class="b" id="gr0">Kembali ke asli</button><button class="b p" id="gs">Selesai</button></div></div></div>
 <div class="pan" id="mis" hidden><div class="in"><h2 id="mt"></h2><div id="ml"></div><button class="b" id="mb">Kembali</button></div></div>
 <div class="pan" id="set" hidden><div class="in"><h2>Pengaturan</h2><div class="g3"><div class="hp"><h3>Cara belok</h3><div class="chips" id="sk"></div></div><div class="hp"><h3>Posisi layar</h3><div class="chips" id="sl2"></div></div><div><h3>Jarak kamera</h3><div class="chips" id="sc2"></div></div><div><h3>Kualitas grafis</h3><div class="chips" id="gk2"></div></div><div><h3>Warna</h3><div class="chips" id="fl2"></div></div></div><button class="b p" id="sd">Selesai</button></div></div>
@@ -118,15 +126,17 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 <button id="quit" aria-label="Keluar ke menu" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="load">Menyiapkan mobil dan jalan…</div>
 </div>
-<script>window.KELOK_V="?v=10"</script>
-<script src="three.min.js?v=10"></script>
-<script src="net.js?v=10"></script>
-<script src="world.js?v=10"></script>
-<script src="gfx.js?v=10"></script>
-<script src="car.js?v=10"></script>
-<script src="orang.js?v=10"></script>
-<script src="manusia.js?v=10"></script>
-<script src="rumah.js?v=10"></script>
-<script src="kota.js?v=10"></script>
-<script src="game.js?v=10"></script>
+<script>window.KELOK_V="?v=11"</script>
+<script src="three.min.js?v=11"></script>
+<script src="net.js?v=11"></script>
+<script src="world.js?v=11"></script>
+<script src="gfx.js?v=11"></script>
+<script src="car.js?v=11"></script>
+<script src="orang.js?v=11"></script>
+<script src="manusia.js?v=11"></script>
+<script src="rumah.js?v=11"></script>
+<script src="kota.js?v=11"></script>
+<script src="arena.js?v=11"></script>
+<script src="monster.js?v=11"></script>
+<script src="game.js?v=11"></script>
 </body></html>
