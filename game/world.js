@@ -36,11 +36,22 @@ const TRACKS={
   haze:s=>`vec3 hazeCol(vec3 d){float m=max(dot(d,${s}),0.);float m2=m*m;return mix(vec3(.44,.53,.66),vec3(1.2,.76,.42),m2*m2*.85)+vec3(1.,.58,.26)*pow(m,26.)*.4;}`,
   b:{tall:.3,lo:[9,20],hi:[32,70],set:15,gap:[1,6],back:[24,90],wall:['#e6d3b0','#c98f6c','#efe6d4','#9db0b8','#d9b48a','#b7c3b2','#a9b9c6','#d8a08a'],tree:'palm',names:[]},turns:[[90,60,0]]}
 };
+// tingkat kesulitan tiap jalur. kl: pengali [lurus, panjang tikungan, sudut, tambahan tikungan]; lalu: kepadatan kendaraan
+// lawan: j jumlah, tk nyali di tikungan, vt selisih kecepatan, kar batas saat tertinggal/unggul, ni nitro, blok menutup jalan
+const TINGKAT=['','Mudah','Sedang','Sulit','Super sulit'],JALUR={
+ gurun:{no:1,tk:1,kl:[1.1,1.4,.8,0],lalu:.3,l:{j:3,tk:.80,vt:-7,kar:[-10,2],ni:0,blok:0,n:['Jaka','Sari','Dimas'],m:[5,1,2]}},
+ jakarta:{no:2,tk:1,kl:[1,1.15,.95,0],lalu:.5,l:{j:3,tk:.87,vt:-4.5,kar:[-8,3],ni:0,blok:0,n:['Wulan','Bagus','Tari'],m:[1,5,0]}},
+ surabaya:{no:3,tk:2,lalu:.65,l:{j:4,tk:.93,vt:-2.5,kar:[-6,5],ni:0,blok:0,n:['Cak Roni','Ning Ayu','Dimas','Wulan'],m:[2,0,6,1]}},
+ senja:{no:4,tk:2,lalu:.75,l:{j:4,tk:.965,vt:-1.2,kar:[-5,6],ni:.35,blok:0,n:['Surya','Laras','Jaka','Sari'],m:[0,3,1,2]}},
+ malam:{no:5,tk:3,kl:[.8,.80,1.2,4],lalu:.9,l:{j:4,tk:.99,vt:.3,kar:[-4,7],ni:.6,blok:.5,n:['Bayu','Citra','Raka','Mega'],m:[3,0,7,4]}},
+ bandung:{no:6,tk:3,kl:[.7,.74,1.3,5],lalu:1,l:{j:5,tk:1.015,vt:1,kar:[-3,7.5],ni:.8,blok:.75,n:['Kang Asep','Teh Rini','Bayu','Citra','Raka'],m:[5,1,3,0,2]}},
+ hujan:{no:7,tk:4,kl:[.55,.56,1.45,9],lalu:1,l:{j:5,tk:1.03,vt:1.3,kar:[-4.5,8],ni:1,blok:1,n:['Sang Raja','Gerhana','Badai','Halilintar','Kabut'],m:[3,1,5,0,4]}}};
 const DS=3,RX=[],RY=[],RZ=[],RH=[],RK=[];let TRK,NR,LEN,FIN,Z1,Z2,Z3,HAZE;
 T.Material.prototype.customProgramCacheKey=function(){return this.onBeforeCompile.toString()+(this.userData.k||'')+TRK.id+GK};
 function setTrack(id){
  TRK=TRACKS[id];TRK.id=id;_sd=7;SUN.set(...TRK.sun).normalize();HAZE=TRK.haze(G3(SUN));for(const A of[RX,RY,RZ,RH,RK])A.length=0;
- let h=0,hs=[];for(let[a,b,d]of TRK.turns){a=a*1.75+20;b*=1.8;for(let i=0;i<a/DS;i++)hs.push(h);const g=d*PI/180,n=Math.round(b/DS);for(let i=1;i<=n;i++)hs.push(h+(g-h)*sstep(0,1,i/n));h=g}
+ const kl=JALUR[id]?.kl||[1,1,1,0],tn=kl[3]?[...TRK.turns.slice(0,-1),...TRK.turns.slice(1,1+kl[3]).map(([a,b,d])=>[a,b,-d]),[70,60,0]]:TRK.turns;
+ let h=0,hs=[];for(let[a,b,d]of tn){a=(a*1.75+20)*kl[0];b*=1.8*kl[1];d=clamp(d*kl[2],-84,84);for(let i=0;i<a/DS;i++)hs.push(h);const g=d*PI/180,n=Math.round(b/DS);for(let i=1;i<=n;i++)hs.push(h+(g-h)*sstep(0,1,i/n));h=g}
  for(let i=0;i<130;i++)hs.push(h);let x=0,z=0,y=0;
  for(let i=0;i<hs.length;i++){const s=i*DS;RX.push(x);RY.push(y);RZ.push(z);RH.push(hs[i]);RK.push(((hs[i+1]??hs[i])-(hs[i-1]??hs[i]))/(2*DS));
   x+=Math.sin(hs[i])*DS;z-=Math.cos(hs[i])*DS;if(TRK.desert)y-=DS*(.016*Math.sin(s*.0061)+.010*Math.sin(s*.017))*sstep(60,200,s);else if(!TRK.city)y-=DS*(.040+.018*Math.sin(s*.007)+.012*Math.sin(s*.019))*(s<60?.4:1)}

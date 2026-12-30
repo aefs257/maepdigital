@@ -99,7 +99,7 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 #mnR{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-end;pointer-events:none;text-shadow:0 1px 8px #24161bb0}#mnR>div{display:flex;gap:12px;align-items:flex-end}#mnR button{pointer-events:auto;touch-action:none;width:74px;height:74px;border-radius:50%;border:3px solid #fff8ec;background:#24161b80;font-size:17px;font-weight:800;font-style:italic;cursor:pointer;padding:0}#mnR .g{width:96px;height:96px;font-size:23px}#mnR #mnGas{background:var(--hot)}#mnR #mnNi{border-color:#7fd4ff}#mnR button.on{background:#fff8ec!important;color:var(--night);text-shadow:none}#mnR button:focus-visible,#mnG button:focus-visible{outline:3px solid #fff;outline-offset:2px}#app:not(.touch) #mnGas,#app:not(.touch) #mnRem,#app:not(.touch) #mnNi{display:none}
 #mnK{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;margin:0;font-size:16px;pointer-events:none;white-space:nowrap;text-shadow:0 1px 8px #24161b}.touch #mnK{display:none}
 #mnP{background:#24161b;z-index:4;overflow-y:auto;touch-action:pan-x pan-y;justify-content:flex-start}#mnP .in{max-width:760px;margin:auto}.ls #mnP{background:#24161b}#mnO{display:flex;align-items:baseline;gap:12px}#mnO h2{flex:1}#mnB{color:#ffd24a;white-space:nowrap}#mnI{margin-bottom:6px}#mnG h3{margin:12px 0 6px;font-size:19px}#mnG div{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}#mnG button{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:left;border:0;border-radius:6px;background:#fff8ec1f;padding:9px 12px;min-height:60px;cursor:pointer}#mnG button:disabled{opacity:.5;cursor:default}#mnG b{font-size:20px;font-weight:700}#mnG em{font-style:normal;color:#ffd24a;font-size:17px;white-space:nowrap}#mnG span{grid-column:1/-1;font-size:16px;line-height:1.2}#mnH{background:linear-gradient(#24161b40,#24161bd9 62%)}#mnS b{color:#ffd24a;font-size:22px}
-#utm{gap:8px;align-items:stretch}.truk #msg{top:62px;left:50%;right:auto;transform:translateX(-50%);max-width:70vw;padding:5px 14px;border-radius:6px;background:#24161bb8;font-size:23px;line-height:1.1;text-shadow:none}.truk #msg:empty{display:none}#app.truk.touch.ls #spd{left:18px;transform:none;bottom:auto;top:78px;font-size:38px}#app.truk.touch.ls #nos{left:18px;bottom:auto;top:118px;width:112px}.truk:not(.ls).touch #kk,.truk:not(.ls).touch #whl,.truk:not(.ls).touch #stick{bottom:200px}.truk:not(.ls) #msg{top:118px;max-width:88vw}#app.truk.touch:not(.ls) #mnR{right:12px;gap:10px}#app.truk.touch:not(.ls) #spd{bottom:auto;top:98px;font-size:40px}#app.truk.touch:not(.ls) #nos{bottom:auto;top:140px;width:112px}.truk:not(.ls).touch #msg{top:164px}#app.truk.touch:not(.ls) #mnR button{width:66px;height:66px;font-size:15px}#app.truk.touch:not(.ls) #mnR .g{width:80px;height:80px;font-size:20px}#utm .b{font-size:19px;line-height:1.1}
+#tr button,#bt button{box-shadow:inset 0 -4px var(--tk)}.tk1{--tk:#46c46e}.tk2{--tk:#ffd24a}.tk3{--tk:#ff8a3c}.tk4{--tk:#f0342a}#best span{display:inline-block;padding:0 8px;border-radius:4px;background:var(--tk);color:#24161b;font-weight:800;margin-right:4px}#best .tk4{color:#fff;background:#c9211a}#utm{gap:8px;align-items:stretch}.truk #msg{top:62px;left:50%;right:auto;transform:translateX(-50%);max-width:70vw;padding:5px 14px;border-radius:6px;background:#24161bb8;font-size:23px;line-height:1.1;text-shadow:none}.truk #msg:empty{display:none}#app.truk.touch.ls #spd{left:18px;transform:none;bottom:auto;top:78px;font-size:38px}#app.truk.touch.ls #nos{left:18px;bottom:auto;top:118px;width:112px}.truk:not(.ls).touch #kk,.truk:not(.ls).touch #whl,.truk:not(.ls).touch #stick{bottom:200px}.truk:not(.ls) #msg{top:118px;max-width:88vw}#app.truk.touch:not(.ls) #mnR{right:12px;gap:10px}#app.truk.touch:not(.ls) #spd{bottom:auto;top:98px;font-size:40px}#app.truk.touch:not(.ls) #nos{bottom:auto;top:140px;width:112px}.truk:not(.ls).touch #msg{top:164px}#app.truk.touch:not(.ls) #mnR button{width:66px;height:66px;font-size:15px}#app.truk.touch:not(.ls) #mnR .g{width:80px;height:80px;font-size:20px}#utm .b{font-size:19px;line-height:1.1}
 </style>
 <div id="hud" hidden><div id="time">0:00.0</div><div id="pos"></div><div id="hpb" hidden><i id="hpi"></i></div><div id="prog"></div><div id="msg"></div><div id="pts"></div><div id="cnt"></div><div id="sc"></div><div id="spd"><span id="kmh">0</span><small>km/jam</small></div><div id="gr"></div><div id="stick"><i></i></div><div id="kk" role="group" aria-label="Belok kiri dan kanan"><span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div><div id="whl" aria-label="Stir"><svg viewBox="0 0 172 172"><circle cx="86" cy="86" r="72" fill="#24161b55" stroke="#1b1416" stroke-width="22"/><circle cx="86" cy="86" r="72" fill="none" stroke="#fff8ec" stroke-width="2" opacity=".5"/><path d="M20 82h48l8 22v50h20v-50l8-22h48v-10H104a26 26 0 0 0-36 0H20z" fill="#1b1416"/><circle cx="86" cy="86" r="20" fill="#ff5a36"/><path d="M76 6h20v18H76z" fill="#ff5a36"/></svg></div><div id="nos"><i id="nb"></i></div><button id="ni">NITRO</button><button id="sl">REM</button></div>
 <div class="pan" id="menu" hidden><div class="in"><h1>Kelok Senja</h1><div class="chips" id="tr" role="group" aria-label="Pilih jalur"></div>
@@ -119,24 +119,24 @@ svg{width:22px;height:22px;fill:none;stroke:#fff8ec;stroke-width:2;stroke-lineca
 <div class="pan" id="mis" hidden><div class="in"><h2 id="mt"></h2><div id="ml"></div><button class="b" id="mb">Kembali</button></div></div>
 <div class="pan" id="set" hidden><div class="in"><h2>Pengaturan</h2><div class="g3"><div class="hp"><h3>Cara belok</h3><div class="chips" id="sk"></div></div><div class="hp"><h3>Posisi layar</h3><div class="chips" id="sl2"></div></div><div><h3>Jarak kamera</h3><div class="chips" id="sc2"></div></div><div><h3>Kualitas grafis</h3><div class="chips" id="gk2"></div></div><div><h3>Warna</h3><div class="chips" id="fl2"></div></div></div><button class="b p" id="sd">Selesai</button></div></div>
 <div class="pan" id="bd" hidden><div class="in"><h2>Papan skor</h2><div class="chips" id="bt"></div><p id="bm" role="status"></p><ul id="bl"></ul><label>Nama kamu di papan<input id="bn" maxlength="14" autocomplete="off"></label><button class="b" id="bb">Kembali</button></div></div>
-<div class="pan" id="res" hidden><div class="in"><h2 id="rt"></h2><p id="rs"></p><p id="rb"></p><ul id="rl"></ul><button class="b p" id="again">Main lagi</button><button class="b" id="home">Menu utama</button></div></div>
+<div class="pan" id="res" hidden><div class="in"><h2 id="rt"></h2><p id="rs"></p><p id="rb"></p><button class="b p" id="lanj" hidden></button><button class="b p" id="again">Main lagi</button><button class="b" id="home">Menu utama</button><ul id="rl"></ul></div></div>
 <button id="mute" aria-label="Suara"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="snd" d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>
 <button id="gear" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
 <button id="cam" aria-label="Ubah jarak kamera" hidden><svg viewBox="0 0 24 24"><path d="M3 8h11v9H3zM14 11l6-3v9l-6-3"/></svg></button>
 <button id="quit" aria-label="Keluar ke menu" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="load">Menyiapkan mobil dan jalan…</div>
 </div>
-<script>window.KELOK_V="?v=11"</script>
-<script src="three.min.js?v=11"></script>
-<script src="net.js?v=11"></script>
-<script src="world.js?v=11"></script>
-<script src="gfx.js?v=11"></script>
-<script src="car.js?v=11"></script>
-<script src="orang.js?v=11"></script>
-<script src="manusia.js?v=11"></script>
-<script src="rumah.js?v=11"></script>
-<script src="kota.js?v=11"></script>
-<script src="arena.js?v=11"></script>
-<script src="monster.js?v=11"></script>
-<script src="game.js?v=11"></script>
+<script>window.KELOK_V="?v=12"</script>
+<script src="three.min.js?v=12"></script>
+<script src="net.js?v=12"></script>
+<script src="world.js?v=12"></script>
+<script src="gfx.js?v=12"></script>
+<script src="car.js?v=12"></script>
+<script src="orang.js?v=12"></script>
+<script src="manusia.js?v=12"></script>
+<script src="rumah.js?v=12"></script>
+<script src="kota.js?v=12"></script>
+<script src="arena.js?v=12"></script>
+<script src="monster.js?v=12"></script>
+<script src="game.js?v=12"></script>
 </body></html>
